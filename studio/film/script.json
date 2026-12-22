@@ -1,0 +1,9 @@
+{"voice":{"bf_emma":0.55,"am_michael":0.45},"speed":0.97,"scenes":[
+{"id":"room","lead":0.8,"tail":0.4,"lines":[["Twenty-one runs. Thirteen balls. Everybody in the room is shouting. Go faster!",0.97]]},
+{"id":"you","lead":0.3,"tail":0.8,"lines":[["You say no. Just what is needed.",0.93]]},
+{"id":"lost","lead":0.3,"tail":0.9,"lines":[["They lose. And your friends blame you for a year.",0.93]]},
+{"id":"title","lead":0.4,"tail":0.7,"lines":[["This is Good Call.",0.9]]},
+{"id":"lanes","lead":0.4,"tail":0.8,"lines":[["It has seen sixteen hundred moments like that one.",0.95,0.4],["Slow down, and you win thirty-seven in a hundred. Go faster, forty-four. Yours? Forty-seven.",0.94]]},
+{"id":"right","lead":0.3,"tail":1.0,"lines":[["You were right. You were just unlucky.",0.91]]},
+{"id":"many","lead":0.4,"tail":0.9,"lines":[["One call can be luck. Ten calls are not.",0.94,0.4],["So it only counts what you knew. Never who won.",0.93]]},
+{"id":"end","lead":0.5,"tail":2.4,"lines":[["Good Call. Right, or just lucky?",0.91]]}]}

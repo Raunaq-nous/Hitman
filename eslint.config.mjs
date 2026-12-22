@@ -46,6 +46,8 @@ const eslintConfig = defineConfig([
     "coverage/**",
     ".data/**",
     ".worktrees/**",
+    // vendored files of the static front end; the pages in studio/ are still linted
+    "studio/kit/**",
     // deliberately bad code used to prove the architecture checks catch it
     "tests/fixtures/arch-bad/**",
     "next-env.d.ts",
