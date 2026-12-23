@@ -3,6 +3,8 @@ import { isAdminSession } from "@/providers/admin";
 import { buildScoreboards } from "@/domain/scoreboards/service";
 import type { Rate } from "@/domain/analytics/kpi";
 
+import { PageHead } from "@/ui";
+
 export const metadata = { title: "Scoreboards", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
@@ -14,10 +16,7 @@ export default async function ScoreboardsPage(): Promise<React.JSX.Element> {
   const w = s.product.week;
   return (
     <main className="crew-page" data-testid="scoreboards">
-      <header>
-        <h1>Scoreboards</h1>
-        <p className="crew-lead">Admin only · generated <time dateTime={s.generatedAt}>{s.generatedAt.slice(0, 16).replace("T", " ")} UTC</time></p>
-      </header>
+      <PageHead size="slim" picture="board" title="Scoreboards" lead={<>Admin only · generated <time dateTime={s.generatedAt}>{s.generatedAt.slice(0, 16).replace("T", " ")} UTC</time></>} />
       <section className="ui-card crew-members" aria-labelledby="trust-h">
         <h2 id="trust-h">Trust</h2>
         <dl className="roster-dl tabular">

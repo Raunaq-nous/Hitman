@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SPORTS, type SportSlug } from "@/domain/facts/types";
 import { sportRooms } from "@/domain/rooms/service";
-import { DataStateBadge } from "@/ui";
+import { DataStateBadge, PageHead } from "@/ui";
+import { SPORT_PICTURE } from "../pictures";
 import "../rooms.css";
 
 export const dynamicParams = false;
@@ -22,12 +23,9 @@ export default async function SportRoomsPage({ params }: { params: Promise<{ spo
   const r = sportRooms(sport as SportSlug);
   return (
     <main className="crew-page">
-      <header>
-        <p className="crew-kicker"><Link href="/rooms">Event Rooms</Link></p>
-        <h1>{SPORT[sport]}</h1>
-      </header>
+      <PageHead picture={SPORT_PICTURE[sport as SportSlug]} kicker={<Link href="/rooms">Event Rooms</Link>} title={SPORT[sport]} />
       {r.pending ? (
-        <section className="ui-card room-panel" data-testid="pending">
+        <section className="panel ui-card stack" data-testid="pending">
           <DataStateBadge state="source-pending" label="Source pending" />
           <p>{r.pending}</p>
         </section>
@@ -35,7 +33,7 @@ export default async function SportRoomsPage({ params }: { params: Promise<{ spo
         <ul className="crew-list" data-testid="rooms">
           {r.events.map((e) => (
             <li key={e.slug}>
-              <Link className="ui-card crew-tile" href={`/rooms/${sport}/${e.slug}`}>
+              <Link className="crew-tile" href={`/rooms/${sport}/${e.slug}`}>
                 <span className="crew-tile-name">{e.name}</span>
                 <span className="crew-tile-meta">{e.competition} {e.season}</span>
               </Link>

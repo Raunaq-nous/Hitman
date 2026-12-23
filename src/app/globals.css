@@ -4,11 +4,8 @@
 
 :root {
   --background: var(--ink-night);
-  --foreground: #F5F7FA;
+  --foreground: var(--chalk);
   --accent: var(--brick-500);
-  --accent-dim: color-mix(in srgb, var(--brick-500) 15%, transparent);
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-border: rgba(255, 255, 255, 0.08);
   --font-archivo: var(--font-text);
 }
 
@@ -48,40 +45,4 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-/* Existing dark shell for app pages (dashboard, leagues, schedule, teams). Redesigned in Phase 1. */
-.app-dark {
-  background-color: var(--background);
-  color: var(--foreground);
-  background-image:
-    linear-gradient(var(--glass-border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
-  background-size: 40px 40px;
-  background-position: center top;
-}
-
-
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 4px 30px color-mix(in srgb, var(--ink-night) 60%, transparent);
-}
-
-.neo-brutal {
-  border: 1px solid var(--glass-border);
-  box-shadow: 4px 4px 0px var(--accent);
-  transition: all 0.15s ease;
-}
-
-.neo-brutal:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px var(--accent);
-}
-
-.neo-brutal:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0px 0px 0px var(--accent);
 }

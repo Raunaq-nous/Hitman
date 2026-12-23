@@ -5,13 +5,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { t } from "@/i18n";
+import { Ball } from "@/ui";
 import { LangToggle, useLang } from "./LangToggle";
 
 const LINKS = [
-  { href: "/crews", label: "nav.crews", auth: true },
   { href: "/lab", label: "nav.lab", auth: false },
   { href: "/desk", label: "nav.desk", auth: false },
   { href: "/rooms", label: "nav.rooms", auth: false },
+  { href: "/crews", label: "nav.crews", auth: true },
   { href: "/roster", label: "nav.roster", auth: false },
   { href: "/commentary", label: "nav.scores", auth: false },
   { href: "/onboarding", label: "nav.how", auth: false },
@@ -55,11 +56,11 @@ export default function Navbar(): React.JSX.Element {
     }).catch(() => undefined);
   }, [session, router]);
   return (
-    <header className="appnav">
+    <header className="appnav on-field">
       <a className="skip-link" href="#main">{t(lang, "nav.skip")}</a>
       <div className="nav-bar">
         <Link href="/" className="nav-brand" aria-label="ALTER EGO home">
-          <span className="nav-mark" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+          <Ball size={26} />
           ALTER EGO
         </Link>
         <button type="button" className="nav-menu-btn" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(!open)}>

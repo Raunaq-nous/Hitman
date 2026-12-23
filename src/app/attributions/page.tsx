@@ -1,3 +1,4 @@
+import { PageHead } from "@/ui";
 import { listPolicies } from "@/providers/rights";
 
 export const metadata = { title: "Attributions" };
@@ -7,8 +8,7 @@ export default function AttributionsPage(): React.JSX.Element {
   const policies = listPolicies();
   return (
     <main className="crew-page legal">
-      <h1>Data sources and attributions</h1>
-      <p className="crew-lead">Every source we use, with its attribution and what our licence notes allow.</p>
+      <PageHead size="slim" picture="board" title="Data sources and attributions" lead="Every source we use, with its attribution and what our licence notes allow." />
       {policies.map((p) => (
         <section key={p.source_id} className="ui-card crew-members" aria-labelledby={`src-${p.source_id}`}>
           <h2 id={`src-${p.source_id}`}>{p.display_name}</h2>

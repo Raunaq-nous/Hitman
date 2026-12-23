@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 import { currentUserId } from "@/providers/auth";
 import { seasonFile } from "@/domain/lab/service";
 import { DECISION_TYPE_LABEL, type NotebookCall } from "@/domain/lab/types";
-import { ProvisionalBadge } from "@/ui";
+import { PageHead, ProvisionalBadge } from "@/ui";
+import { LabNav } from "../_components/LabNav";
 import { LineOverCalls, ReliabilityDiagram } from "../notebook/charts";
 import { PrintButton } from "./PrintButton";
 import "../lab.css";
@@ -34,13 +35,12 @@ export default async function SeasonFilePage(): Promise<React.JSX.Element> {
   const f = await seasonFile(userId);
   return (
     <main className="crew-page lab-review season-file">
-      <header>
-        <p className="crew-kicker sf-noprint"><Link href="/lab">Decision Lab</Link> · Season File</p>
-        <h1>Season File: {f.displayName}</h1>
-        <p className="crew-lead">IPL golden moments · generated {f.generatedAt.slice(0, 10)}{f.alterEgo ? ` · ${f.alterEgo}` : ""}</p>
+      <PageHead picture="book" kicker={<span className="sf-noprint"><Link href="/lab">Decision Lab</Link> · Season File</span>} title={`Season File: ${f.displayName}`}
+        lead={`IPL golden moments · generated ${f.generatedAt.slice(0, 10)}${f.alterEgo ? ` · ${f.alterEgo}` : ""}`}>
         <PrintButton />
-      </header>
-      <section className="lab-verdict" aria-label="Season summary" data-testid="summary">
+        <LabNav here="season-file" />
+      </PageHead>
+      <section className="sf-sum" aria-label="Season summary" data-testid="summary">
         <p><strong>{f.calls}</strong> calls · <strong>{f.graded}</strong> graded · {f.coinFlips} coin flips (no grade)</p>
         <p>Best pick {pct(f.hitRate)} of the time · mean read {pts(f.meanRead)} · mean Brier {f.meanBrier === null ? "—" : f.meanBrier.toFixed(3)} · Read Rating <strong>{Math.round(f.rating.current)}</strong>{f.rating.provisional ? " (provisional)" : ""}</p>
         <ProvisionalBadge />
@@ -52,7 +52,7 @@ export default async function SeasonFilePage(): Promise<React.JSX.Element> {
       </div>
       <div className="lab-columns">
         <section aria-labelledby="sf-cal" className="lab-col"><h2 id="sf-cal">Calibration</h2><ReliabilityDiagram buckets={f.reliability} /></section>
-        <section aria-labelledby="sf-rating" className="lab-col"><h2 id="sf-rating">Read Rating history</h2><LineOverCalls label="Read Rating history" points={f.rating.history.map((h) => ({ i: h.i, v: h.rating }))} format={(v) => String(Math.round(v))} testId="rating-line" fromZero={false} minSpan={60} /></section>
+        <section aria-labelledby="sf-rating" className="lab-col"><h2 id="sf-rating">Read Rating history</h2><LineOverCalls label="Read Rating history" points={f.rating.history.map((h) => ({ i: h.i, v: h.rating }))} format={(v) => String(Math.round(v))} testId="rating-line" fromZero={false} minSpan={60} wide /></section>
       </div>
       <p className="lab-note">Grades judge the decision against what was reasonable beforehand, not the result. Bragging rights only.</p>
     </main>

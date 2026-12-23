@@ -1,139 +1,97 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Pictogram } from "./Pictogram";
-import { IN_DEVELOPMENT, LIVE_NOW, PRINCIPLES, ROSTER_COPY } from "@/content/landing";
+import { TryLanes } from "./TryLanes";
+import { HOW, IN_DEVELOPMENT, LIVE_NOW, PRINCIPLES, ROSTER_COPY } from "@/content/landing";
 import { PERSONAS, PERSONA_SLUGS } from "@/personas";
+import { FieldImage, PageHead } from "@/ui";
 
 const tint = (name: string): CSSProperties => ({ "--c": `var(${name})` }) as unknown as CSSProperties;
 
-function Brand(): React.JSX.Element {
-  return (
-    <>
-      <span className="mark" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-      <span className="wordmark">ALTER EGO</span>
-    </>
-  );
-}
-
 export default function Landing(): React.JSX.Element {
   return (
-    <div className="ae">
-      <a className="skip" href="#main">Skip to content</a>
-      <header className="top">
-        <div className="wrap top-inner">
-          <Link className="brand" href="/" aria-label="ALTER EGO home"><Brand /></Link>
-          <nav className="nav" aria-label="Sections">
-            <a href="#now">Live now</a><a href="#roster">Roster</a><a href="#next">In development</a>
-          </nav>
-          <div className="top-actions">
-            <Link className="btn btn-ghost btn-sm" href="/login">Sign in</Link>
-            <Link className="btn btn-primary btn-sm" href="/register">Join free</Link>
-          </div>
+    <main className="crew-page home">
+      <PageHead size="tall" picture="hero" title="Every legend has an alter ego. Earn yours."
+        lead="ALTER EGO is where fans practise sporting judgement. Make a call before the outcome, get graded on the decision rather than the luck, and compare reads with your crew. Free to play, with no money involved, ever.">
+        <div className="btns">
+          <Link className="btn btn-call" href="/lab">Make your first call</Link>
+          <Link className="btn btn-ghost" href="/onboarding">See how it works</Link>
+          <Link className="btn btn-ghost" href="/register">Start a crew</Link>
         </div>
-      </header>
+      </PageHead>
 
-      <main id="main">
-        <section className="hero" aria-labelledby="hero-h">
-          <div className="wrap">
-            <h1 id="hero-h">Every legend has an alter ego. Earn yours.</h1>
-            <div className="hero-row">
-              <div>
-                <p className="hero-lead">ALTER EGO is where fans practise sporting judgement. Make a call before the outcome, get graded on the decision rather than the luck, and compare reads with your crew. Free to play, with no money involved, ever.</p>
-                <div className="cta-row">
-                  <Link className="btn btn-primary" href="/onboarding">See how it works</Link>
-                  <Link className="btn btn-ghost" href="/register">Start a crew</Link>
-                </div>
-              </div>
-            </div>
-            <ul className="wall" aria-label="The roster">
-              {PERSONA_SLUGS.map((key, i) => {
-                const p = PERSONAS[key];
-                return (
-                  <li key={key} style={{ ...tint(p.colorToken), ["--i" as string]: i } as CSSProperties}>
-                    <a href={`#r-${key}`}>
-                      <span className="band"><Pictogram sport={p.sportKey} /></span>
-                      <span className="cap">{p.name}</span>
-                      <span className="cap-sport">{p.sport}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+      <div className="bleed home-try"><TryLanes /></div>
 
-        <section className="sec" id="now" aria-labelledby="now-h">
-          <div className="wrap">
-            <h2 className="h2" id="now-h">Live now</h2>
-            <div className="pr-grid">
-              {LIVE_NOW.map((x) => (
-                <div className="pr" key={x.title} style={tint("--architect")}>
-                  <h3>{x.title}</h3>
-                  <p>{x.body}</p>
-                  <p><Link href={x.href}>{x.cta}</Link></p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+      <section aria-labelledby="how-h">
+        <h2 id="how-h" className="big">How it works</h2>
+        <ol className="how">
+          {HOW.map((h) => (
+            <li key={h.title}>
+              <div className="how-pic" aria-hidden="true"><FieldImage name={h.picture} sizes="(min-width:760px) 33vw, 100vw" /></div>
+              <h3>{h.title}</h3>
+              <p>{h.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-        <section className="sec" id="roster" aria-labelledby="roster-h">
-          <div className="wrap">
-            <div className="sec-head">
-              <h2 id="roster-h">The roster</h2>
-              <p className="lead">Five original AI analysts, one per sport. They are characters with their own way of reading the game, not impressions of real athletes.</p>
-            </div>
-            <div className="cards">
-              {PERSONA_SLUGS.map((key) => {
-                const p = PERSONAS[key];
-                const r = ROSTER_COPY[key];
-                return (
-                  <article className="card" id={`r-${key}`} key={key} style={tint(p.colorToken)}>
-                    <div className="card-band"><Pictogram sport={p.sportKey} /></div>
-                    <div className="card-body">
-                      <h3>{p.name}</h3>
-                      <p className="card-sport">{p.sport} · AI analyst</p>
-                      <dl>
-                        <div><dt>Mentality</dt><dd>{r.mentality}</dd></div>
-                        <div><dt>Signature tool</dt><dd>{r.tool}</dd></div>
-                      </dl>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="sec" id="next" aria-labelledby="next-h">
-          <div className="wrap">
-            <h2 className="h2" id="next-h">In development</h2>
-            <p className="lead">Not available yet. We’ll open each one when it works with real, sourced data.</p>
-            <ol className="steps">
-              {IN_DEVELOPMENT.map((s, i) => (
-                <li key={s.title} style={tint("--professor")}><span className="step-n">{i + 1}</span><h3>{s.title}</h3><p>{s.body}</p></li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="sec" aria-labelledby="pr-h">
-          <div className="wrap">
-            <h2 className="h2" id="pr-h">What we hold to</h2>
-            <div className="pr-grid">
-              {PRINCIPLES.map((p) => <div className="pr" key={p.title} style={tint(p.color)}><h3>{p.title}</h3><p>{p.body}</p></div>)}
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="foot">
-        <div className="wrap">
-          <span className="brand"><Brand /></span>
-          <p><Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/attributions">Attributions</Link> · <Link href="/ai">How AI is used</Link></p>
-          <p>ALTER EGO is in beta. The analysts are AI characters. No affiliation with or endorsement by any athlete, team or league is implied.</p>
+      <section id="now" aria-labelledby="now-h">
+        <h2 id="now-h" className="big">Live now</h2>
+        <div className="tiles">
+          {LIVE_NOW.map((x) => (
+            <Link className="tile on-field" key={x.title} href={x.href}>
+              <FieldImage name={x.picture} sizes="(min-width:760px) 50vw, 100vw" />
+              <span className="tile-in">
+                <b>{x.title}</b>
+                <span>{x.body}</span>
+                <em>{x.cta}</em>
+              </span>
+            </Link>
+          ))}
         </div>
-      </footer>
-    </div>
+      </section>
+
+      <section id="roster" aria-labelledby="roster-h">
+        <div className="sec-head">
+          <h2 id="roster-h" className="big">The roster</h2>
+          <p className="crew-lead">Five original AI analysts, one per sport. They are characters with their own way of reading the game, not impressions of real athletes.</p>
+        </div>
+        <div className="five">
+          {PERSONA_SLUGS.map((key) => {
+            const p = PERSONAS[key];
+            const r = ROSTER_COPY[key];
+            return (
+              <article id={`r-${key}`} key={key} style={tint(p.colorToken)}>
+                <div className="five-pic" aria-hidden="true"><FieldImage name={key} sizes="(min-width:1000px) 20vw, 40vw" /></div>
+                <div className="five-body">
+                  <h3><Link href={`/roster/${key}`}>{p.name}</Link></h3>
+                  <p className="card-sport">{p.sport} · AI analyst</p>
+                  <dl>
+                    <div><dt>Mentality</dt><dd>{r.mentality}</dd></div>
+                    <div><dt>Signature tool</dt><dd>{r.tool}</dd></div>
+                  </dl>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="next" aria-labelledby="next-h" className="split">
+        <div className="stack">
+          <h2 id="next-h" className="big">In development</h2>
+          <p className="crew-lead">Not available yet. We’ll open each one when it works with real, sourced data.</p>
+        </div>
+        <ul className="ruled">
+          {IN_DEVELOPMENT.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.body}</p></li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="pr-h" className="split">
+        <h2 id="pr-h" className="big">What we hold to</h2>
+        <ul className="ruled">
+          {PRINCIPLES.map((p) => <li key={p.title}><h3>{p.title}</h3><p>{p.body}</p></li>)}
+        </ul>
+      </section>
+    </main>
   );
 }

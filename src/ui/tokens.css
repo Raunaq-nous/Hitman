@@ -1,43 +1,52 @@
-/* ALTER EGO design tokens: Dossier × Munich '72 (docs/DESIGN.md). The only place raw colour values live.
-   No pure black, no pure red. Call yellow is the one hero colour: only where a decision is made or graded. */
+/* ALTER EGO design tokens: The Field (docs/DESIGN.md). The only place raw colour values live.
+   Every screen is a mown field at night; the red ball is you; call yellow only where a decision is made or graded.
+   No pure black, no pure red. */
 :root {
   color-scheme: light;
   /* palette */
-  --alpine: #8CC6E8;
-  --snow: #F5F7FA;
-  --ink: #13233A;
+  --grass: #1F6B34;
+  --snow: #F6F5EA;
+  --ink: #10291C;
   --opener: #1E9A55;
   --closer: #E06A10;
   --architect: #2C58D4;
   --professor: #7540CC;
   --iceman: #1F8FC4;
   --call: #FFD23F;
-  --receipt: #A9B4C2;
-  --brick: #B5523B;
+  --receipt: #A3B3A0;
+  --brick: #A92A36;
   /* fixed shades (same in both themes): the legacy dark shell and Tailwind's black/red utilities map onto these */
-  --ink-night: #0C1626;
-  --mist: #C7D2E0;
-  --brick-100: #F6DED7;
-  --brick-300: #F2A08C;
-  --brick-400: #E07A61;
-  --brick-500: #C9603F;
-  --brick-600: #B5523B;
-  --brick-700: #94402C;
-  --brick-900: #5A2518;
+  --ink-night: #07140D;
+  --mist: #C6D6C4;
+  --brick-100: #F7DEDA;
+  --brick-300: #F5AAA2;
+  --brick-400: #DE6D6D;
+  --brick-500: #C83E4A;
+  --brick-600: #A92A36;
+  --brick-700: #8A1F2B;
+  --brick-900: #4D0A12;
+  /* the field: three mown lanes, the ball, chalk */
+  --lane-1: #1C6331;
+  --lane-2: #237039;
+  --lane-3: #195A2B;
+  --chalk: #F1F5E8;
+  --ball: #C22F3C;
+  --ball-seam: #F3E2BD;
+  --ball-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='b' cx='.36' cy='.28' r='.8'%3E%3Cstop offset='0' stop-color='%23e0535a'/%3E%3Cstop offset='.45' stop-color='%23a51f2a'/%3E%3Cstop offset='1' stop-color='%234d0a12'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='49' fill='url(%23b)'/%3E%3Cpath d='M40 4Q62 50 40 96M52 2Q76 50 52 98' stroke='%23f3e2bd' stroke-width='3.4' stroke-dasharray='5 3' fill='none'/%3E%3C/svg%3E");
   /* semantic */
   --bg: var(--snow);
-  --surface: #FFFFFF;
-  --surface-2: #EAF0F6;
+  --surface: #FFFEF7;
+  --surface-2: #E8ECD9;
   --text: var(--ink);
-  --text-2: #4A5A70;
-  --line: #D6DFEA;
-  --receipt-ink: #56657A;
-  --call-ink: #13233A;
+  --text-2: #47594C;
+  --line: #CFD8C1;
+  --receipt-ink: #50634F;
+  --call-ink: #1D1A04;
   --on-accent: #FFFFFF;
-  --focus: #13233A;
+  --focus: #10291C;
   --win: var(--opener);
   /* text-safe (4.5:1) variants of accent colours for small text */
-  --win-ink: #177A43;
+  --win-ink: #14713D;
   --architect-ink: #2C58D4;
   --professor-ink: #6A37BD;
   --loss: var(--brick);
@@ -48,8 +57,8 @@
   --font-reading: "Literata Variable", Georgia, "Times New Roman", serif;
   --font-receipt: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
   /* shape */
-  --radius: 4px;
-  --radius-lg: 10px;
+  --radius: 2px;
+  --radius-lg: 3px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -58,26 +67,24 @@
     --architect-ink: #9BB3FF;
     --professor-ink: #C4A8FF;
     color-scheme: dark;
-    --alpine: #8CC6E8;
-    --ink: #13233A;
     --opener: #2FB96B;
     --closer: #FF8A3A;
     --architect: #7E9CFF;
     --professor: #B08CFF;
     --iceman: #4FC0EC;
     --call: #FFD95A;
-    --receipt: #6B7A8F;
-    --brick: #FF8C75;
-    --bg: #0C1626;
-    --surface: #122136;
-    --surface-2: #182A42;
-    --text: #EDF2F9;
-    --text-2: #A6B4C8;
-    --line: #27394F;
-    --receipt-ink: #9AA8BB;
-    --call-ink: #13233A;
-    --on-accent: #0C1626;
-    --focus: #EDF2F9;
+    --receipt: #5D7A63;
+    --brick: #FF9A8C;
+    --bg: #07140D;
+    --surface: #0E2417;
+    --surface-2: #163320;
+    --text: #F1F5E8;
+    --text-2: #A9BFAC;
+    --line: #27492F;
+    --receipt-ink: #9DB5A0;
+    --call-ink: #1D1A04;
+    --on-accent: #07140D;
+    --focus: #FFD95A;
   }
 }
 
@@ -92,18 +99,45 @@
   --professor: #B08CFF;
   --iceman: #4FC0EC;
   --call: #FFD95A;
-  --receipt: #6B7A8F;
-  --brick: #FF8C75;
-  --bg: #0C1626;
-  --surface: #122136;
-  --surface-2: #182A42;
-  --text: #EDF2F9;
-  --text-2: #A6B4C8;
-  --line: #27394F;
-  --receipt-ink: #9AA8BB;
-  --call-ink: #13233A;
-  --on-accent: #0C1626;
-  --focus: #EDF2F9;
+  --receipt: #5D7A63;
+  --brick: #FF9A8C;
+  --bg: #07140D;
+  --surface: #0E2417;
+  --surface-2: #163320;
+  --text: #F1F5E8;
+  --text-2: #A9BFAC;
+  --line: #27492F;
+  --receipt-ink: #9DB5A0;
+  --call-ink: #1D1A04;
+  --on-accent: #07140D;
+  --focus: #FFD95A;
+}
+
+/* On the field it is always night: headers, verdicts and lanes use the night palette in both themes. */
+.on-field {
+    --win-ink: #4FD089;
+    --architect-ink: #9BB3FF;
+    --professor-ink: #C4A8FF;
+  color-scheme: dark;
+  --opener: #2FB96B;
+  --closer: #FF8A3A;
+  --architect: #7E9CFF;
+  --professor: #B08CFF;
+  --iceman: #4FC0EC;
+  --call: #FFD95A;
+  --receipt: #5D7A63;
+  --brick: #FF9A8C;
+  --bg: #07140D;
+  --surface: #0E2417;
+  --surface-2: #163320;
+  --text: #F1F5E8;
+  --text-2: #A9BFAC;
+  --line: #27492F;
+  --receipt-ink: #9DB5A0;
+  --call-ink: #1D1A04;
+  --on-accent: #07140D;
+  --focus: #FFD95A;
+  color: var(--text);
 }
 
 /* Type scale (fluid, mobile-first) and numerals: every score, rating and number uses tabular figures. */
@@ -112,8 +146,9 @@
   --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
   --step-1: clamp(1.1875rem, 1.13rem + 0.3vw, 1.375rem);
   --step-2: clamp(1.4375rem, 1.32rem + 0.6vw, 1.8125rem);
-  --step-3: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
-  --step-4: clamp(2.125rem, 1.7rem + 2.2vw, 3.5rem);
+  --step-3: clamp(1.875rem, 1.5rem + 1.8vw, 2.875rem);
+  --step-4: clamp(2.5rem, 1.7rem + 3.6vw, 4.75rem);
+  --step-5: clamp(3rem, 1.6rem + 6.4vw, 7rem);
 }
 .tabular, [data-num], .num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
 .font-receipt { font-family: var(--font-receipt); }

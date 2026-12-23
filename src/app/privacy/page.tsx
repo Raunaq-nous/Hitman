@@ -1,10 +1,11 @@
+import { PageHead } from "@/ui";
+
 export const metadata = { title: "Privacy" };
 
 export default function PrivacyPage(): React.JSX.Element {
   return (
     <main className="crew-page legal">
-      <h1>Privacy notice</h1>
-      <p className="crew-lead">Draft for legal review · beta</p>
+      <PageHead size="slim" picture="book" title="Privacy notice" lead="Draft for legal review · beta" />
       <h2>What we store</h2>
       <ul>
         <li><b>Account:</b> display name, email address and a bcrypt hash of your password (never the password itself).</li>

@@ -10,7 +10,7 @@
 | `design-docs/llm-generation-contract.md` | Claim types, verifier, production prompt rules, Gemini provider | Approved |
 | `design-docs/bitemporal-store.md` | Incident store and leakage tests | Approved |
 | `../ARCHITECTURE.md` | Pipeline, layering, boundaries, stack | Approved |
-| `DESIGN.md` | Dossier × Munich ’72 design system and the twelve screens | Approved |
+| `DESIGN.md` | The field at night: design system, pictures and the twelve screens | Approved |
 | `FRONTEND.md` | Routes, components, i18n, performance budgets | Approved |
 | `SECURITY.md` | Secrets, untrusted content, auth, abuse | Approved |
 | `RELIABILITY.md` | Freshness, latency, honest states, observability | Approved |

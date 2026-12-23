@@ -1,45 +1,95 @@
-.lab-moments{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
-.lab-moment{display:grid;gap:.25rem;padding:1rem;text-decoration:none}
-.lab-moment-title{font:800 var(--step-1)/1.15 var(--font-display)}
-.lab-moment-meta{color:var(--text-2);font-size:var(--step--1)}
-.lab-call{display:grid;gap:.8rem}
-.lab-note{color:var(--text-2);font-size:var(--step--1);margin:0}
+/* The Decision Lab: moments are lanes, the ball is where you are in the chase. */
+.moments{list-style:none;margin:0;padding:0;display:grid}
+.moment{display:grid;gap:1rem 2.5rem;padding:1.35rem clamp(1rem,2.5vw,2rem);text-decoration:none;color:var(--chalk) !important;background:linear-gradient(90deg,var(--lane-3),var(--lane-1));border-top:2px solid color-mix(in srgb,var(--bg) 60%,transparent)}
+li:nth-child(even)>.moment{background:linear-gradient(90deg,var(--lane-1),var(--lane-2))}
+.moment-words{display:grid;gap:.4rem}
+.moment-title{font:560 var(--step-2)/1.06 var(--font-display);letter-spacing:-.045em}
+.moment-meta{color:var(--chalk)}
+.moment-state{display:grid;gap:1rem;align-content:center}
+.moment-track{position:relative;height:3px;background:color-mix(in srgb,var(--chalk) 45%,transparent)}
+.moment-track i{position:absolute;left:var(--at);top:50%;width:2.2rem;height:2.2rem;margin:-1.1rem 0 0 -1.1rem;border-radius:50%;background:var(--ball-img) center/100%;transition:rotate .6s,scale .3s;filter:drop-shadow(0 .4rem .3rem color-mix(in srgb,var(--ink-night) 60%,transparent))}
+.moment:hover .moment-track i,.moment:focus-visible .moment-track i{rotate:200deg;scale:1.2}
+.wkts{display:flex;gap:.35rem}
+.wkts i{width:.6rem;height:.6rem;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--chalk) 65%,transparent)}
+.wkts i[data-in]{background:var(--chalk);box-shadow:none}
+@media (min-width:900px){.moment{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:7.5rem;align-items:center}}
+
+.lab-call{display:grid;gap:1.25rem}
+.lab-note{color:var(--text-2);margin:0}
 .lab-error{color:var(--brick)}
-.lab-review{display:grid;gap:1.2rem}
-.lab-verdict{display:grid;gap:.35rem;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.lab-verdict p{margin:0}
-.lab-columns{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
-.lab-col{display:grid;gap:.5rem;align-content:start;padding:1rem;border:1px solid var(--line);border-radius:12px}
-.lab-col h2{font:800 var(--step-0)/1.2 var(--font-display);margin:0}
-.lab-col p{margin:0}
-.lab-options{margin:0;padding-left:1.1rem}
-.lab-lesson{font-size:var(--step-0);margin:0}
-.crew-page .lab-btn,.crew-page .lab-btn:visited,.lab-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.6em 1.2em;border-radius:999px;background:var(--text);color:var(--bg);font-weight:700;text-decoration:none}
-.lab-btn:focus-visible{outline:3px solid var(--call);outline-offset:2px}
-.nb-h{font:800 var(--step-1)/1.2 var(--font-display);margin:0}
-.nb-rating{margin:0;font-size:var(--step-1)}
-.nb-tag{margin-left:.6rem;font-size:var(--step--1);border:1px solid var(--line);border-radius:999px;padding:.1rem .5rem}
-.nb-warnings{margin:0;padding:.8rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.nb-filters{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center}
-.nb-filters a{min-height:44px;display:inline-flex;align-items:center}
-.nb-filters a[aria-current=page]{font-weight:800}
+
+/* the verdict */
+.verdict{background:var(--ink-night);color:var(--text)}
+.verdict-in,.verdict-key{max-width:84rem;margin:0 auto !important;padding:0 clamp(1rem,3vw,2.5rem)}
+.verdict-in{padding-top:clamp(1rem,3vw,2.5rem);display:grid;gap:1.75rem 3rem;padding-bottom:clamp(1.75rem,4vw,3rem)}
+.verdict-word{font:560 clamp(3.25rem,1.4rem + 7.4vw,8rem)/.88 var(--font-display);letter-spacing:-.065em}
+.verdict-word[data-hit]{color:var(--call)}
+.verdict-word span{display:block;color:var(--text);font-size:.36em;letter-spacing:-.05em;line-height:1.1;margin-top:.5em}
+.verdict-facts{display:grid;gap:.6rem;align-content:end;font-size:1.0625rem}
+.verdict-facts strong{font-weight:600}
+@media (min-width:900px){.verdict-in{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.verdict-key{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;padding-top:1.1rem;padding-bottom:1.4rem;color:var(--text-2);font-size:var(--step--1)}
+.verdict-key i{display:inline-block;width:1rem;height:1rem;vertical-align:-.15rem;margin-right:.3rem}
+.key-best{background:var(--call)}
+.crew-page.lab-review>.verdict{margin-top:calc(-1*clamp(2rem,4vw,3.5rem))}
+
+.lab-columns{display:grid;gap:clamp(1.75rem,3vw,3rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.lab-col{display:grid;gap:.9rem;align-content:start;border-top:3px solid var(--grass);padding-top:1.1rem}
+.crew-page .lab-col h2{font-size:var(--step-1);margin:0;line-height:1.15;letter-spacing:-.03em}
+.lab-col .ui-receipt{justify-self:start}
+.lab-options{margin:0;padding:0;list-style:none}
+.lab-options li{padding:.65rem 0;border-top:1px solid var(--line)}
+.lab-lesson{font:520 var(--step-2)/1.2 var(--font-display);letter-spacing:-.035em;max-width:38ch;text-wrap:pretty}
+
+/* notebook */
+@media (min-width:900px){.split.wide-right{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:end}}
+.nb-rating{font-size:1.125rem;color:var(--text-2)}
+.nb-rating strong{display:block;font:560 clamp(5rem,2rem + 11vw,11rem)/.82 var(--font-display);letter-spacing:-.075em;color:var(--text);margin-bottom:1rem}
+.nb-tag{margin-left:.6rem;background:var(--surface-2);padding:.2rem .5rem;font-size:var(--step--1)}
+.nb-warnings{margin:0;padding:1.1rem 1.25rem;list-style:none;background:var(--surface-2);display:grid;gap:.4rem}
+.nb-filters{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.nb-filters span{margin-right:1rem;color:var(--text-2)}
+.nb-filters a{min-height:2.75rem;display:inline-flex;align-items:center;padding:.4rem 1rem;background:var(--surface-2);text-decoration:none;font-weight:500}
+.nb-filters a[aria-current=page]{background:var(--text);color:var(--bg)}
 .nb-chart{margin:0}
-.nb-chart svg{width:100%;height:auto;display:block}
-.nb-table{width:100%;border-collapse:collapse;font-size:var(--step--1);display:block;overflow-x:auto}
-.nb-table th,.nb-table td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line)}
-.dossier{display:grid;gap:.8rem;padding:1.2rem;border:2px dashed var(--line);border-radius:12px;background:var(--surface)}
-.dossier-stamp{min-height:3rem}
-.dossier-name{font:800 var(--step-2)/1.1 var(--font-display);margin:0}
-.dossier-body{display:grid;gap:.8rem}
-@media (prefers-reduced-motion:no-preference){.dossier[data-open=true] .dossier-body{animation:dossier-open .45s ease-out both}}
-@keyframes dossier-open{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.dossier-evidence{margin:0;padding-left:1.1rem}
-.dossier-axes{margin:0;display:grid;gap:.6rem}
-.dossier-axes dt{font-weight:800}
+.nb-chart svg{width:100%;height:auto;display:block;background:var(--surface)}
+.nb-table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;margin-bottom:1rem}
+.nb-table th{font-weight:400;color:var(--text-2);font-size:var(--step--1)}
+.nb-table th,.nb-table td{text-align:left;padding:.9rem 1.25rem .9rem 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.nb-table td:first-child{font-weight:600;min-width:15rem;white-space:normal}
+.nb-table th:last-child{width:100%}
+.nb-dot{display:inline-block;width:.85rem;height:.85rem;border-radius:50%;margin-right:.6rem;vertical-align:-.05rem;box-shadow:inset 0 0 0 2px var(--text-2)}
+.nb-dot[data-r=good]{background:var(--call);box-shadow:0 0 0 1px var(--text)} .nb-dot[data-r=poor]{background:var(--ball);box-shadow:none}
+
+/* alter ego: the file */
+.dossier{display:grid;gap:1.75rem}
+.dossier-stamp{min-height:2.75rem}
+.dossier-line{font:520 var(--step-2)/1.2 var(--font-display);letter-spacing:-.035em}
+.ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(.3rem,1vw,1rem);max-width:52rem}
+.ten i{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.ten i[data-in]{background:var(--ball-img) center/100%;box-shadow:none}
+.crew-page .dossier-name{font-size:clamp(3rem,1.4rem + 7vw,7.5rem);line-height:.9;letter-spacing:-.065em;margin:0}
+.dossier-body{display:grid;gap:2rem}
+@media (prefers-reduced-motion:no-preference){.dossier[data-open=true] .dossier-body{animation:dossier-open .5s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes dossier-open{from{opacity:0;transform:translateX(-1.5rem)}to{opacity:1;transform:none}}
+.dossier-evidence{margin:0;padding:0;list-style:none;display:grid;font-size:1.125rem}
+.dossier-evidence li{padding:.8rem 0;border-top:1px solid var(--line)}
+.dossier-axes{margin:0;display:grid;gap:2rem 3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.dossier-axes>div{display:grid;gap:.7rem;align-content:start}
+.dossier-axes dt{font:560 var(--step-1)/1.15 var(--font-display);letter-spacing:-.03em}
 .dossier-axes dd{margin:0;color:var(--text-2)}
+.axis:empty{display:none}
+.axis span{display:block;position:relative;height:.9rem;background:linear-gradient(90deg,var(--lane-3),var(--lane-2));margin:.6rem 1rem}
+.axis i{position:absolute;left:var(--at);top:50%;width:2rem;height:2rem;margin:-1rem 0 0 -1rem;border-radius:50%;background:var(--ball-img) center/100%}
+.sf-sum{display:grid;gap:.8rem;font-size:1.125rem;color:var(--text-2)}
+.sf-sum p:first-child{font:520 var(--step-3)/1.1 var(--font-display);letter-spacing:-.045em;color:var(--text)}
+.sf-sum p:first-child strong{font-weight:640}
+.sf-sum strong{color:var(--text)}
 @media print{
-  .appnav,footer,.sf-noprint{display:none !important}
+  .appnav,.thumb,footer,.sf-noprint,.ph-pic{display:none !important}
   .season-file{max-width:none;padding:0;background:var(--surface)}
+  .season-file .ph{background:none;color:var(--ink)} .season-file .ph .ph-lead{color:var(--ink)}
+  .season-file .ph-in{min-height:0;padding:0}
   .season-file details{display:none}
-  .season-file .lab-col,.season-file .lab-verdict{break-inside:avoid}
+  .season-file .lab-col,.season-file .sf-sum{break-inside:avoid}
 }

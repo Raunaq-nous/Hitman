@@ -34,7 +34,7 @@ export function CallTicket({ moment }: { moment: PrelockMoment }): React.JSX.Ele
         onLock={onLock}
       />
       <p className="lab-note">On strike: {m.striker} · Bowling: {m.bowler} · Last {m.recent.deliveries} deliveries: {m.recent.runs} runs, {m.recent.wickets} {m.recent.wickets === 1 ? "wicket" : "wickets"}</p>
-      {locked && <p><Link className="lab-btn" href={`/lab/${m.id}/review`} data-testid="see-review">See your review</Link></p>}
+      {locked && <p><Link className="btn btn-call" href={`/lab/${m.id}/review`} data-testid="see-review">See your review</Link></p>}
       {needsSignIn && <p className="lab-error" role="alert"><Link href={`/login?callbackUrl=${encodeURIComponent(`/lab/${m.id}`)}`}>Sign in</Link> to lock your call.</p>}
     </div>
   );

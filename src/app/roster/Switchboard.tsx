@@ -8,7 +8,7 @@ export function Switchboard({ voicings, label }: { voicings: Voicing[]; label: s
   const [active, setActive] = useState(voicings[0].persona);
   const v = voicings.find((x) => x.persona === active) ?? voicings[0];
   return (
-    <section className="ui-card roster-switch" aria-labelledby="switch-h" data-testid="switchboard">
+    <section className="roster-switch" aria-labelledby="switch-h" data-testid="switchboard">
       <h2 id="switch-h">Persona Switchboard</h2>
       <p className="roster-note">{label}</p>
       <fieldset className="roster-pick">
@@ -20,9 +20,9 @@ export function Switchboard({ voicings, label }: { voicings: Voicing[]; label: s
           </label>
         ))}
       </fieldset>
-      <blockquote className="roster-voice" aria-live="polite" data-testid="voicing" data-persona-voice={v.persona}>
+      <blockquote className="roster-voice on-field" style={{ ["--c" as string]: `var(--${v.persona})` }} aria-live="polite" data-testid="voicing" data-persona-voice={v.persona}>
         <p className="roster-who">{v.name} <span className="ui-chip-ai">AI analyst</span></p>
-        {v.sentences.map((s) => <p key={s}>{s}</p>)}
+        {v.sentences.map((s) => <p className="voice-line" key={s}>{s}</p>)}
         <p className="ui-receipt">src engine:tennis-iid · model estimate on the example state</p>
       </blockquote>
     </section>

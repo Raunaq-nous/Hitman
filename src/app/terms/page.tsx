@@ -1,10 +1,11 @@
+import { PageHead } from "@/ui";
+
 export const metadata = { title: "Terms" };
 
 export default function TermsPage(): React.JSX.Element {
   return (
     <main className="crew-page legal">
-      <h1>Terms of use</h1>
-      <p className="crew-lead">Draft for legal review · beta</p>
+      <PageHead size="slim" picture="book" title="Terms of use" lead="Draft for legal review · beta" />
       <h2>Free to play</h2>
       <p>ALTER EGO is free. There are no deposits, entry fees, cash, prizes, vouchers or rewards of value of any kind, including from sponsors. Ratings, grades and standings are for fun and bragging rights between friends only, and have no monetary value.</p>
       <h2>Who can use it</h2>

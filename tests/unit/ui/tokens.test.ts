@@ -27,7 +27,7 @@ function contrast(theme: Record<string, string>, fg: string, bg: string): number
   return (a + 0.05) / (b + 0.05);
 }
 
-const DESIGN_TOKENS = { alpine: "#8CC6E8", snow: "#F5F7FA", ink: "#13233A", opener: "#1E9A55", closer: "#E06A10", architect: "#2C58D4", professor: "#7540CC", iceman: "#1F8FC4", call: "#FFD23F", receipt: "#A9B4C2" };
+const DESIGN_TOKENS = { grass: "#1F6B34", ball: "#C22F3C", snow: "#F6F5EA", ink: "#10291C", opener: "#1E9A55", closer: "#E06A10", architect: "#2C58D4", professor: "#7540CC", iceman: "#1F8FC4", call: "#FFD23F", receipt: "#A3B3A0" };
 
 describe("tokens: light and dark per DESIGN.md", () => {
   it("defines every DESIGN.md token with its hex in the light theme", () => {

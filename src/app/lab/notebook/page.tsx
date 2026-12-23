@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 import { currentUserId } from "@/providers/auth";
 import { notebook } from "@/domain/lab/service";
 import { DECISION_TYPE_LABEL } from "@/domain/lab/types";
-import { ProvisionalBadge } from "@/ui";
+import { PageHead, ProvisionalBadge } from "@/ui";
+import { LabNav } from "../_components/LabNav";
 import { LineOverCalls, ReliabilityDiagram, SkillRadar } from "./charts";
 import "../lab.css";
 
@@ -18,17 +19,17 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
   const nb = await notebook(userId, { type: (await searchParams).type ?? null });
   return (
     <main className="crew-page lab-review">
-      <header>
-        <p className="crew-kicker"><Link href="/lab">Decision Lab</Link> · Notebook</p>
-        <h1>Your Notebook</h1>
-        <p className="crew-lead">Every call you’ve locked, how sure you were, and how good the read was.</p>
-      </header>
+      <PageHead picture="book" kicker={<><Link href="/lab">Decision Lab</Link> · Notebook</>} title="Your Notebook" lead="Every call you’ve locked, how sure you were, and how good the read was.">
+        <LabNav here="notebook" />
+      </PageHead>
 
-      <section aria-labelledby="rating-h" className="lab-verdict" data-testid="rating">
-        <h2 id="rating-h" className="nb-h">Read Rating</h2>
+      <section aria-labelledby="rating-h" className="rating split wide-right" data-testid="rating">
+        <div className="stack">
+        <h2 id="rating-h">Read Rating</h2>
         <p className="nb-rating"><strong className="tabular">{Math.round(nb.rating.current)}</strong> after {nb.rating.graded} graded {nb.rating.graded === 1 ? "call" : "calls"}{nb.rating.provisional && <span className="nb-tag">Provisional rating</span>}</p>
         <ProvisionalBadge />
-        <LineOverCalls label="Read Rating history" points={nb.rating.history.map((h) => ({ i: h.i, v: h.rating }))} format={(v) => String(Math.round(v))} testId="rating-line" fromZero={false} minSpan={60} />
+        </div>
+        <LineOverCalls label="Read Rating history" points={nb.rating.history.map((h) => ({ i: h.i, v: h.rating }))} format={(v) => String(Math.round(v))} testId="rating-line" fromZero={false} minSpan={60} wide />
       </section>
 
       {nb.warnings.length > 0 && <ul className="nb-warnings" data-testid="warnings">{nb.warnings.map((w) => <li key={w}>{w}</li>)}</ul>}
@@ -46,7 +47,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
       </div>
 
       <section aria-labelledby="calls-h">
-        <h2 id="calls-h" className="nb-h">Calls ({nb.calls.length})</h2>
+        <h2 id="calls-h" >Calls ({nb.calls.length})</h2>
         {nb.calls.length === 0
           ? <p>No calls yet. <Link href="/lab">Make your first call</Link>.</p>
           : (
@@ -57,7 +58,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Pro
                   <tr key={c.momentId}>
                     <td><Link href={`/lab/${c.momentId}/review`}>{c.teams} ({c.season})</Link></td>
                     <td>{DECISION_TYPE_LABEL[c.decisionType]}</td>
-                    <td>{c.pick} · {Math.round(c.confidence * 100)}%</td>
+                    <td><i className="nb-dot" data-r={!c.graded ? "none" : c.hit ? "good" : "poor"} aria-hidden="true" />{c.pick} · {Math.round(c.confidence * 100)}%</td>
                     <td>{c.best}</td>
                     <td>{c.graded ? pts(c.readPoints ?? 0) : "Coin flip — no grade"}</td>
                     <td>{c.brier === null ? "—" : c.brier.toFixed(3)}</td>

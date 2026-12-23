@@ -3,6 +3,7 @@ import { pageUserId, orNotFound } from "@/providers/page";
 import { getCrewForMember } from "@/domain/crews/service";
 import { openMatchesForCrew } from "@/domain/contests/service";
 import { listReports } from "@/domain/moderation/service";
+import { PageHead } from "@/ui";
 import { InvitePanel, LeaveButton, MemberMenu, RemoveMemberButton, ResolveReportButton } from "./CrewAdmin";
 
 export const metadata = { title: "Crew" };
@@ -15,12 +16,11 @@ export default async function CrewPage({ params }: { params: Promise<{ crewId: s
   const reports = crew.isOwner ? await listReports(userId, crewId) : [];
   return (
     <main className="crew-page">
-      <header>
-        <p className="crew-kicker"><Link href="/crews">Your crews</Link></p>
-        <h1>{crew.name}</h1>
-        <p className="crew-lead tabular">{crew.members.length} {crew.members.length === 1 ? "member" : "members"} · private</p>
-      </header>
-      <InvitePanel crewId={crew.id} inviteCode={crew.inviteCode} isOwner={crew.isOwner} />
+      <PageHead picture="crew" kicker={<Link href="/crews">Your crews</Link>} title={crew.name} lead={`${crew.members.length} ${crew.members.length === 1 ? "member" : "members"} · private`}>
+        <div className="btns"><Link className="btn" href={`/crews/${crew.id}/tower`}>Timing tower (Read Rating)</Link><Link className="btn btn-ghost" href={`/crews/${crew.id}/leaderboard`}>Crew standings</Link></div>
+      </PageHead>
+      <div className="split wide-left">
+      <div className="stack">
       <section className="ui-card crew-members" aria-labelledby="members-h">
         <h2 id="members-h">Members</h2>
         <ul data-testid="members">
@@ -58,8 +58,10 @@ export default async function CrewPage({ params }: { params: Promise<{ crewId: s
             ))}
           </ul>
         )}
-        <p><Link href={`/crews/${crew.id}/tower`}>Timing tower (Read Rating)</Link> · <Link href={`/crews/${crew.id}/leaderboard`}>Crew standings</Link></p>
       </section>
+      </div>
+      <InvitePanel crewId={crew.id} inviteCode={crew.inviteCode} isOwner={crew.isOwner} />
+      </div>
       <LeaveButton crewId={crew.id} />
     </main>
   );

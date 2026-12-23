@@ -1,9 +1,11 @@
+import { PageHead } from "@/ui";
+
 export const metadata = { title: "How AI is used" };
 
 export default function AiPage(): React.JSX.Element {
   return (
     <main className="crew-page legal">
-      <h1>How ALTER EGO uses AI</h1>
+      <PageHead size="slim" picture="opener" title="How ALTER EGO uses AI" />
       <h2>Facts first, models second, language third</h2>
       <p>Scores, win probability, leverage, grades and ratings are calculated by deterministic code with tests. AI never calculates them.</p>
       <h2>The analysts are AI</h2>

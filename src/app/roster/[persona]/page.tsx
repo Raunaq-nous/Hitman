@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { PersonaChip } from "@/ui";
+import { PageHead, PersonaChip } from "@/ui";
 import { isPersonaSlug, PERSONAS } from "@/personas";
 import { personaTool, switchboard } from "@/domain/roster/service";
 import { Receipt } from "@/ui";
@@ -15,12 +15,11 @@ export default async function PersonaPage({ params }: { params: Promise<{ person
   const KIND = { live: "Live in the Lab", "open-data": "Demo on open data", illustrative: "Illustrative data, not a real match", pending: "Source pending" } as const;
   return (
     <main className="crew-page">
-      <header>
-        <p className="crew-kicker"><Link href="/roster">The roster</Link></p>
-        <h1>{p.name}</h1>
-        <p><PersonaChip persona={persona} /></p>
-      </header>
-      <section className="ui-card crew-members" aria-labelledby="card-h">
+      <PageHead picture={persona} kicker={<Link href="/roster">The roster</Link>} title={p.name}>
+        <PersonaChip persona={persona} />
+      </PageHead>
+      <div className="split">
+      <section className="stack" aria-labelledby="card-h">
         <h2 id="card-h">Card</h2>
         <dl className="roster-dl">
           <dt>Sport</dt><dd>{p.sport}</dd>
@@ -29,7 +28,7 @@ export default async function PersonaPage({ params }: { params: Promise<{ person
           <dt>Skill words</dt><dd>{p.skillWords.join(", ")}</dd>
         </dl>
       </section>
-      <section className="ui-card crew-members" aria-labelledby="tool-h" data-testid="persona-tool" data-kind={tool.kind}>
+      <section className="stack" aria-labelledby="tool-h" data-testid="persona-tool" data-kind={tool.kind}>
         <h2 id="tool-h">Signature tool: {tool.title}</h2>
         <p className="roster-note" data-testid="tool-kind">{KIND[tool.kind]}</p>
         <p>{tool.note}</p>
@@ -41,12 +40,13 @@ export default async function PersonaPage({ params }: { params: Promise<{ person
         )}
         {tool.kind === "open-data" && <Receipt receipt={tool.receipt} attribution={tool.attribution} />}
       </section>
+      </div>
       {voice && (
-        <section className="ui-card crew-members" aria-labelledby="voice-h" data-persona-voice={persona}>
+        <section className="roster-voice on-field" style={{ ["--c" as string]: `var(${p.colorToken})` }} aria-labelledby="voice-h" data-persona-voice={persona}>
           <h2 id="voice-h">How {p.name} reads the example</h2>
           <p className="roster-note">{sb.label}</p>
           <p className="roster-who">{p.name} <span className="ui-chip-ai">AI analyst</span></p>
-          {voice.sentences.map((s) => <p key={s}>{s}</p>)}
+          {voice.sentences.map((s) => <p className="voice-line" key={s}>{s}</p>)}
         </section>
       )}
     </main>

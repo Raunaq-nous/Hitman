@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { UserPlus, UserCheck, Star, Shield, ChevronRight } from "lucide-react";
+import "./match.css";
 import { ROLE_LIMITS, MAX_CREDITS } from "@/lib/fantasyRules";
 
 type Stat = { season: number; matches: number; runs: number; wickets: number; avg: number };
@@ -16,8 +16,8 @@ function getSubRole(player: Player): string {
     const openers = ["ruturaj gaikwad", "rohit sharma", "yashasvi jaiswal", "shubman gill",
       "travis head", "kl rahul", "shreyas iyer", "virat kohli", "aiden markram",
       "ajinkya rahane", "prabhsimran singh", "priyansh arya", "ayush mhatre", "finn allen"];
-    if (openers.some(o => name.includes(o))) return "OPENER";
-    return "MIDDLE ORDER";
+    if (openers.some(o => name.includes(o))) return "Opener";
+    return "Middle order";
   }
   if (player.role === "BOWLER") {
     const spinners = ["yuzvendra chahal", "rashid khan", "noor ahmad", "ravi bishnoi",
@@ -28,40 +28,34 @@ function getSubRole(player: Player): string {
       "mohammed siraj", "kagiso rabada", "anrich nortje", "lockie ferguson",
       "matt henry", "marco jansen", "mayank yadav", "umran malik", "matheesha pathirana",
       "nathan ellis", "nandre burger", "kwena maphaka", "lungisani ngidi"];
-    if (spinners.some(s => name.includes(s))) return "SPIN";
-    if (paceFast.some(p => name.includes(p))) return "FAST PACE";
-    return "MEDIUM PACE";
+    if (spinners.some(s => name.includes(s))) return "Spin";
+    if (paceFast.some(p => name.includes(p))) return "Fast pace";
+    return "Medium pace";
   }
-  if (player.role === "ALL_ROUNDER") return "ALL ROUNDER";
-  if (player.role === "WICKETKEEPER") return "WICKETKEEPER";
+  if (player.role === "ALL_ROUNDER") return "All-rounder";
+  if (player.role === "WICKETKEEPER") return "Wicketkeeper";
   return player.role;
 }
 
 type RoleFilter = "ALL" | "BATSMAN" | "BOWLER" | "ALL_ROUNDER" | "WICKETKEEPER";
 
 const ROLE_REQUIREMENTS = {
-  BATSMAN: { ...ROLE_LIMITS.BATSMAN, label: "BAT" },
-  BOWLER: { ...ROLE_LIMITS.BOWLER, label: "BOWL" },
-  ALL_ROUNDER: { ...ROLE_LIMITS.ALL_ROUNDER, label: "AR" },
-  WICKETKEEPER: { ...ROLE_LIMITS.WICKETKEEPER, label: "WK" },
+  BATSMAN: { ...ROLE_LIMITS.BATSMAN, label: "Batters", one: "batter" },
+  BOWLER: { ...ROLE_LIMITS.BOWLER, label: "Bowlers", one: "bowler" },
+  ALL_ROUNDER: { ...ROLE_LIMITS.ALL_ROUNDER, label: "All-rounders", one: "all-rounder" },
+  WICKETKEEPER: { ...ROLE_LIMITS.WICKETKEEPER, label: "Wicketkeepers", one: "wicketkeeper" },
 };
 
 export default function TeamBuilderClient({
   players,
   matchId,
   crewId,
-  tossCompleted,
-  membersCount,
-  team1,
-  team2
+  tossCompleted
 }: {
   players: Player[];
   matchId: string;
   crewId: string;
   tossCompleted: boolean;
-  membersCount: number;
-  team1: string;
-  team2: string;
 }) {
   const router = useRouter();
   const [selectedPlayers, setSelectedPlayers] = useState<Player[]>([]);
@@ -87,10 +81,10 @@ export default function TeamBuilderClient({
       if (captainId === player.id) setCaptainId(null);
       if (viceCaptainId === player.id) setViceCaptainId(null);
     } else {
-      if (selectedPlayers.length >= 11) return setError("MAX 11 PLAYERS");
-      if (currentCredits + player.credits > MAX_CREDITS) return setError("NOT ENOUGH CREDITS");
+      if (selectedPlayers.length >= 11) return setError("Your XI is full. Take someone out first.");
+      if (currentCredits + player.credits > MAX_CREDITS) return setError("Not enough credits left for this player.");
       const req = ROLE_REQUIREMENTS[player.role as keyof typeof ROLE_REQUIREMENTS];
-      if (req && roleCount[player.role] >= req.max) return setError(`MAX ${req.max} ${req.label} ALLOWED`);
+      if (req && roleCount[player.role] >= req.max) return setError(`You can have ${req.max} ${req.label.toLowerCase()} at most.`);
       setError("");
       setSelectedPlayers(prev => [...prev, player]);
     }
@@ -107,19 +101,19 @@ export default function TeamBuilderClient({
   };
 
   const handleNext = () => {
-    if (selectedPlayers.length < 11) return setError("SELECT EXACTLY 11 PLAYERS");
-    if (roleCount.BATSMAN < 3) return setError("NEED MIN 3 BATSMEN");
-    if (roleCount.BOWLER < 3) return setError("NEED MIN 3 BOWLERS");
-    if (roleCount.ALL_ROUNDER < 1) return setError("NEED MIN 1 ALL-ROUNDER");
-    if (roleCount.WICKETKEEPER < 1) return setError("NEED MIN 1 WICKETKEEPER");
+    if (selectedPlayers.length < 11) return setError("Pick exactly 11 players.");
+    if (roleCount.BATSMAN < 3) return setError("You need at least 3 batters.");
+    if (roleCount.BOWLER < 3) return setError("You need at least 3 bowlers.");
+    if (roleCount.ALL_ROUNDER < 1) return setError("You need at least 1 all-rounder.");
+    if (roleCount.WICKETKEEPER < 1) return setError("You need at least 1 wicketkeeper.");
     setError("");
     setStep("CAPTAIN");
   };
 
   const handleSubmit = async () => {
-    if (!captainId) return setError("SELECT A CAPTAIN (2x POINTS)");
-    if (!viceCaptainId) return setError("SELECT A VICE-CAPTAIN (1.5x POINTS)");
-    if (captainId === viceCaptainId) return setError("C AND VC MUST BE DIFFERENT");
+    if (!captainId) return setError("Pick a captain (2× points).");
+    if (!viceCaptainId) return setError("Pick a vice-captain (1.5× points).");
+    if (captainId === viceCaptainId) return setError("Captain and vice-captain must be different players.");
 
     setSubmitting(true);
     setError("");
@@ -145,7 +139,7 @@ export default function TeamBuilderClient({
         setSubmitting(false);
       }
     } catch {
-      setError("NETWORK ERROR");
+      setError("Couldn’t reach the server. Try again.");
       setSubmitting(false);
     }
   };
@@ -164,360 +158,105 @@ export default function TeamBuilderClient({
     return b.credits - a.credits;
   });
 
-  const roleEmoji = (role: string) => {
-    switch (role) {
-      case "BATSMAN": return "🏏";
-      case "BOWLER": return "🔴";
-      case "ALL_ROUNDER": return "⭐";
-      case "WICKETKEEPER": return "🧤";
-      default: return "•";
-    }
-  };
+  const left = MAX_CREDITS - currentCredits;
+  const roles = Object.entries(ROLE_REQUIREMENTS) as [keyof typeof ROLE_REQUIREMENTS, (typeof ROLE_REQUIREMENTS)[keyof typeof ROLE_REQUIREMENTS]][];
+  const surname = (name: string): string => name.split(" ").pop() ?? name;
+  const mark = (id: string): string => (captainId === id ? "C" : viceCaptainId === id ? "VC" : "");
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      {/* Sidebar: Progress & Rules */}
-      <div className="lg:col-span-1 space-y-4">
-        {(
-          <div className="glass-panel p-6 rounded-sm">
-            <h2 className="text-lg font-bold mb-4 text-white font-mono uppercase tracking-widest">
-              {step === "SELECT" ? "TEAM PROGRESS" : "ASSIGN CAPTAIN & VC"}
-            </h2>
+    <div className="xi">
+      <div className="xi-side">
+        <h2 style={{ margin: 0 }}>{step === "SELECT" ? "Your XI" : "Captain and vice-captain"}</h2>
+        <div className="xi-count">
+          <div><b className="tabular">{selectedPlayers.length} / 11</b><span>players</span></div>
+          <div><b className="tabular">{left.toFixed(1)}</b><span>credits left of {MAX_CREDITS}</span></div>
+        </div>
+        <div className="xi-meter" aria-hidden="true"><i style={{ width: `${(left / MAX_CREDITS) * 100}%` }} /></div>
 
-          {step === "SELECT" && (
-            <>
-              {/* Credit meter */}
-              <div className="mb-5">
-                <div className="flex justify-between text-sm font-mono mb-1.5">
-                  <span className="text-gray-500">CREDITS LEFT</span>
-                  <span className={`font-bold ${(MAX_CREDITS - currentCredits) < 15 ? "text-red-500" : "text-white"}`}>
-                    {(MAX_CREDITS - currentCredits).toFixed(1)} / {MAX_CREDITS}
-                  </span>
-                </div>
-                <div className="w-full bg-gray-800 rounded-full h-2">
-                  <div
-                    className="bg-red-600 h-2 rounded-full transition-all duration-300"
-                    style={{ width: `${((MAX_CREDITS - currentCredits) / MAX_CREDITS) * 100}%` }}
-                  />
-                </div>
+        <div className="xi-field">
+          {roles.map(([role, req]) => {
+            const inRole = selectedPlayers.filter((p) => p.role === role);
+            const isMax = inRole.length >= req.max;
+            return (
+              <div className="xi-row" key={role}>
+                <div className="xi-row-head"><span>{req.label}</span><span className="tabular">{inRole.length} picked · {req.min} to {req.max}{isMax ? " · full" : inRole.length >= req.min ? " · enough" : ""}</span></div>
+                <ul>
+                  {inRole.map((p) => (
+                    <li key={p.id}>
+                      {step === "SELECT"
+                        ? <button type="button" className="plain" onClick={() => togglePlayer(p)}><span className="xi-spot" aria-hidden="true" />{surname(p.name)}<span className="sr-only">: take {p.name} out ({p.credits} credits)</span></button>
+                        : <><span className="xi-spot">{mark(p.id)}</span>{surname(p.name)}</>}
+                    </li>
+                  ))}
+                  {Array.from({ length: Math.max(0, req.min - inRole.length) }, (_, i) => <li key={i} className="xi-empty" aria-hidden="true"><span className="xi-spot" /></li>)}
+                </ul>
               </div>
+            );
+          })}
+        </div>
 
-              {/* Player count */}
-              <div className="flex justify-between font-bold text-lg mb-5 font-mono border-b border-white/10 pb-4">
-                <span className="text-gray-400">PLAYERS</span>
-                <span className={selectedPlayers.length === 11 ? "text-green-500" : "text-white"}>
-                  {selectedPlayers.length} / 11
-                </span>
-              </div>
-
-              {/* Role requirements with progress bars */}
-              <div className="space-y-3 font-mono">
-                {Object.entries(ROLE_REQUIREMENTS).map(([role, req]) => {
-                  const count = roleCount[role] || 0;
-                  const isMet = count >= req.min;
-                  const isMax = count >= req.max;
-                  return (
-                    <div key={role} className="space-y-1">
-                      <div className="flex justify-between text-xs">
-                        <span className="text-gray-500">
-                          {roleEmoji(role)} {req.label} ({req.min}-{req.max})
-                        </span>
-                        <span className={`font-bold ${isMax ? "text-red-500" : isMet ? "text-green-500" : "text-gray-400"}`}>
-                          {count}
-                          {isMet && !isMax && " ✓"}
-                          {isMax && " MAX"}
-                        </span>
-                      </div>
-                      <div className="flex space-x-0.5">
-                        {Array.from({ length: req.max }).map((_, i) => (
-                          <div
-                            key={i}
-                            className={`h-1 flex-1 rounded-full transition ${
-                              i < count
-                                ? i < req.min ? "bg-green-500" : "bg-blue-500"
-                                : i < req.min ? "bg-red-500/30" : "bg-gray-800"
-                            }`}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <button
-                onClick={handleNext}
-                disabled={!isRoleValid()}
-                className="mt-6 w-full neo-brutal bg-red-600 text-white font-bold py-3 rounded-sm disabled:bg-gray-700 disabled:text-gray-500 transition font-mono tracking-widest disabled:opacity-50 flex items-center justify-center space-x-2"
-              >
-                <span>CONTINUE TO CAPTAINS</span>
-                <ChevronRight size={16} />
-              </button>
-            </>
-          )}
-
-          {step === "CAPTAIN" && (
-            <>
-              <div className="bg-red-500/10 border border-red-500/30 rounded-sm p-3 mb-4">
-                <p className="text-red-400 text-xs font-mono leading-relaxed">
-                  <strong>CAPTAIN (C)</strong> earns <strong>2× points</strong><br />
-                  <strong>VICE-CAPTAIN (VC)</strong> earns <strong>1.5× points</strong>
-                </p>
-              </div>
-
-              <div className="space-y-2 mb-4">
-                <div className="flex justify-between text-sm font-mono">
-                  <span className="text-gray-500">CAPTAIN</span>
-                  <span className={captainId ? "text-green-500 font-bold" : "text-red-500"}>
-                    {captainId ? selectedPlayers.find(p => p.id === captainId)?.name.toUpperCase() : "NOT SET"}
-                  </span>
-                </div>
-                <div className="flex justify-between text-sm font-mono">
-                  <span className="text-gray-500">VICE-CAPTAIN</span>
-                  <span className={viceCaptainId ? "text-green-500 font-bold" : "text-red-500"}>
-                    {viceCaptainId ? selectedPlayers.find(p => p.id === viceCaptainId)?.name.toUpperCase() : "NOT SET"}
-                  </span>
-                </div>
-              </div>
-
-              <button
-                onClick={handleSubmit}
-                disabled={submitting || !captainId || !viceCaptainId}
-                className="w-full neo-brutal bg-white text-black font-bold py-3 rounded-sm disabled:bg-gray-700 disabled:text-gray-500 transition font-mono tracking-widest disabled:opacity-50"
-              >
-                {submitting ? "SUBMITTING..." : "✓ CONFIRM TEAM"}
-              </button>
-
-              <button
-                onClick={() => setStep("SELECT")}
-                className="mt-3 w-full text-xs text-red-500 font-bold font-mono tracking-widest hover:text-white transition py-2"
-              >
-                ← BACK TO ROSTER
-              </button>
-            </>
-          )}
-
-          {error && (
-            <div className="mt-3 text-red-500 text-xs font-mono font-bold bg-red-500/10 border border-red-500/30 px-3 py-2 rounded-sm animate-pulse">
-              ⚠ {error}
-            </div>
-          )}
-          </div>
+        {step === "SELECT" ? (
+          <button type="button" className="xi-next" onClick={handleNext} disabled={!isRoleValid()}>Continue to captains</button>
+        ) : (
+          <>
+            <dl className="kv">
+              <dt>Captain (2× points)</dt><dd>{selectedPlayers.find((p) => p.id === captainId)?.name ?? "Not set"}</dd>
+              <dt>Vice-captain (1.5× points)</dt><dd>{selectedPlayers.find((p) => p.id === viceCaptainId)?.name ?? "Not set"}</dd>
+            </dl>
+            <button type="button" className="xi-next xi-confirm" onClick={handleSubmit} disabled={submitting || !captainId || !viceCaptainId}>{submitting ? "Locking your team…" : "Confirm team"}</button>
+            <button type="button" className="crew-small" onClick={() => setStep("SELECT")}>Back to the players</button>
+          </>
         )}
-
-        {/* Selected players summary */}
-        {selectedPlayers.length > 0 && step === "SELECT" && (
-          <div className="glass-panel p-4 rounded-sm">
-            <h4 className="text-xs text-gray-500 font-mono tracking-widest mb-3 uppercase">Your XI</h4>
-            <div className="space-y-1.5">
-              {selectedPlayers.map(p => (
-                <div key={p.id} className="flex justify-between items-center text-xs font-mono">
-                  <div className="flex items-center space-x-2">
-                    <span>{roleEmoji(p.role)}</span>
-                    <span className="text-gray-300 truncate max-w-[140px]">{p.name}</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <span className="text-gray-600">{p.credits}</span>
-                    <button
-                      onClick={() => togglePlayer(p)}
-                      className="text-red-500 hover:text-white transition text-[10px]"
-                    >
-                      ✕
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        {error && <p className="xi-msg" role="alert">{error}</p>}
       </div>
 
-      {/* Main Content */}
-      <div className="lg:col-span-2 glass-panel p-6 rounded-sm min-h-[600px]">
+      <div className="xi-main">
         {step === "SELECT" ? (
           <>
-            {/* Header with toss status */}
-            <div className="flex justify-between items-center mb-4 border-b border-white/10 pb-4">
-              <h3 className="text-lg font-bold text-white font-mono tracking-widest">ROSTER</h3>
-              {tossCompleted ? (
-                <div className="text-xs bg-green-500/10 text-green-500 border border-green-500/30 px-3 py-1 rounded-sm font-bold font-mono tracking-widest">
-                  ● TOSS DONE · PLAYING XI LIVE
-                </div>
-              ) : (
-                <div className="text-xs bg-gray-500/10 text-gray-400 border border-white/10 px-3 py-1 rounded-sm font-mono tracking-widest">
-                  AWAITING TOSS
-                </div>
-              )}
+            <div className="xi-main-head">
+              <h2>Players</h2>
+              <span className="ui-badge" data-state={tossCompleted ? "live" : "delayed"}>{tossCompleted ? "Toss done: playing XIs are in" : "Waiting for the toss"}</span>
             </div>
-
-            {/* Role filter tabs */}
-            <div className="flex space-x-1 mb-4 bg-black/50 p-1 rounded-sm border border-white/5">
-              {(["ALL", "BATSMAN", "BOWLER", "ALL_ROUNDER", "WICKETKEEPER"] as RoleFilter[]).map(role => {
-                const label = role === "ALL" ? "ALL" : ROLE_REQUIREMENTS[role as keyof typeof ROLE_REQUIREMENTS]?.label || role;
-                const count = role === "ALL" ? players.length : players.filter(p => p.role === role).length;
+            <div className="segs" role="group" aria-label="Show players by role">
+              {(["ALL", "BATSMAN", "BOWLER", "ALL_ROUNDER", "WICKETKEEPER"] as RoleFilter[]).map((role) => {
+                const label = role === "ALL" ? "All" : ROLE_REQUIREMENTS[role].label;
+                const count = role === "ALL" ? players.length : players.filter((p) => p.role === role).length;
                 const selected = role === "ALL" ? selectedPlayers.length : roleCount[role] || 0;
-                return (
-                  <button
-                    key={role}
-                    onClick={() => setRoleFilter(role)}
-                    className={`flex-1 px-2 py-2 text-[10px] font-mono tracking-widest font-bold rounded-sm transition ${
-                      roleFilter === role
-                        ? "bg-red-600 text-white"
-                        : "text-gray-500 hover:text-white hover:bg-white/5"
-                    }`}
-                  >
-                    {label} ({selected}/{count})
-                  </button>
-                );
+                return <button key={role} type="button" aria-pressed={roleFilter === role} onClick={() => setRoleFilter(role)}>{label} ({selected}/{count})</button>;
               })}
             </div>
-
-            {/* Player list */}
-            <div className="space-y-2 max-h-[550px] overflow-y-auto pr-1" tabIndex={0} role="region" aria-label="Player list">
-              {sortedPlayers.map(p => {
-                const isSelected = selectedPlayers.some(sp => sp.id === p.id);
-                const subRole = getSubRole(p);
-                const avgPts = p.stats.length > 0
-                  ? (p.stats.reduce((a, s) => a + s.avg, 0) / p.stats.length).toFixed(1)
-                  : "0";
-
+            <div className="pl" tabIndex={0} role="region" aria-label="Player list">
+              {sortedPlayers.map((p) => {
+                const isSelected = selectedPlayers.some((sp) => sp.id === p.id);
+                const avg = p.stats.length > 0 ? (p.stats.reduce((a, s) => a + s.avg, 0) / p.stats.length).toFixed(1) : "0";
                 return (
-                  <div
-                    key={p.id}
-                    onClick={() => togglePlayer(p)}
-                    className={`flex items-center justify-between p-3 rounded-sm border cursor-pointer transition ${
-                      isSelected
-                        ? "border-red-500 bg-red-600/10"
-                        : tossCompleted && !p.isPlaying
-                        ? "border-white/5 bg-black/30 opacity-50"
-                        : "border-white/10 bg-black/50 hover:border-white/30"
-                    }`}
-                  >
-                    <div className="flex items-center space-x-3 min-w-0">
-                      <div className="w-8 h-8 rounded-full bg-gray-800 shrink-0 border border-white/10 flex items-center justify-center text-sm">
-                        {roleEmoji(p.role)}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="font-bold text-white flex items-center space-x-2 font-mono text-sm">
-                          <span className="truncate">{p.name.toUpperCase()}</span>
-                          {tossCompleted && (
-                            p.isPlaying
-                              ? <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.8)] shrink-0" title="Playing XI" />
-                              : <span className="w-2 h-2 rounded-full bg-red-500/60 shrink-0" title="Benched" />
-                          )}
-                        </div>
-                        <div className="flex items-center space-x-2 mt-0.5">
-                          <span className="text-[10px] text-gray-500 font-mono">{p.team}</span>
-                          <span className="text-[10px] text-gray-700">·</span>
-                          <span className={`text-[9px] px-1.5 py-0.5 rounded-sm font-mono font-bold tracking-wider ${
-                            subRole === "OPENER" ? "bg-blue-500/10 text-blue-400 border border-blue-500/20" :
-                            subRole === "FAST PACE" ? "bg-red-500/10 text-red-400 border border-red-500/20" :
-                            subRole === "SPIN" ? "bg-purple-500/10 text-purple-400 border border-purple-500/20" :
-                            subRole === "MEDIUM PACE" ? "bg-yellow-500/10 text-yellow-400 border border-yellow-500/20" :
-                            subRole === "MIDDLE ORDER" ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20" :
-                            "bg-gray-500/10 text-gray-400 border border-gray-500/20"
-                          }`}>
-                            {subRole}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-3 shrink-0">
-                      <div className="text-right">
-                        <div className="text-white font-bold font-mono text-sm">{p.credits} CR</div>
-                        <div className="text-red-500 text-[9px] font-mono font-bold">{avgPts} AVG</div>
-                      </div>
-                      <div className={`w-8 h-8 rounded-sm border flex items-center justify-center transition ${
-                        isSelected
-                          ? "bg-red-500/20 border-red-500/50 text-red-500"
-                          : "bg-white/5 border-white/20 text-gray-500 hover:text-white"
-                      }`}>
-                        {isSelected ? <UserCheck size={16} /> : <UserPlus size={16} />}
-                      </div>
-                    </div>
-                  </div>
+                  <button key={p.id} type="button" className={`plain${tossCompleted && !p.isPlaying ? " pl-out" : ""}`} aria-pressed={isSelected} onClick={() => togglePlayer(p)}>
+                    <span className="pl-dot" aria-hidden="true">{isSelected ? "" : "+"}</span>
+                    <span>
+                      <span className="pl-name">{p.name}</span>
+                      <span className="pl-sub">{p.team} · {getSubRole(p)}{tossCompleted ? (p.isPlaying ? " · playing" : " · on the bench") : ""}</span>
+                    </span>
+                    <span className="pl-num"><b className="tabular">{p.credits}</b><span>credits · avg {avg}</span></span>
+                  </button>
                 );
               })}
             </div>
           </>
         ) : (
           <>
-            {/* Captain Selection */}
-            <div className="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
-              <h3 className="text-lg font-bold text-white font-mono tracking-widest">SELECT CAPTAIN & VICE-CAPTAIN</h3>
-            </div>
-
-            <div className="bg-gray-900/50 border border-white/5 rounded-sm p-3 mb-5">
-              <div className="flex items-center justify-between text-xs font-mono text-gray-400">
-                <div className="flex items-center space-x-3">
-                  <span className="w-6 h-6 bg-red-600 text-white rounded-sm flex items-center justify-center font-bold text-[10px]">C</span>
-                  <span>Captain = <strong className="text-white">2× Points</strong></span>
+            <h2 style={{ margin: 0 }}>Who leads your team?</h2>
+            <p className="crew-lead">Your captain earns 2× points and your vice-captain 1.5×. Press C or VC beside a player.</p>
+            <div className="pl" tabIndex={0} role="region" aria-label="Player list">
+              {selectedPlayers.map((p) => (
+                <div key={p.id} className="pl-row">
+                  <span className="pl-dot" aria-hidden="true" />
+                  <span><span className="pl-name">{p.name}</span><span className="pl-sub">{p.team} · {getSubRole(p)} · {p.credits} credits</span></span>
+                  <span className="pl-cap">
+                    <button type="button" aria-pressed={captainId === p.id} aria-label={`Captain: ${p.name}`} onClick={() => { if (viceCaptainId === p.id) setViceCaptainId(null); setCaptainId((prev) => (prev === p.id ? null : p.id)); }}>C</button>
+                    <button type="button" aria-pressed={viceCaptainId === p.id} aria-label={`Vice-captain: ${p.name}`} onClick={() => { if (captainId === p.id) setCaptainId(null); setViceCaptainId((prev) => (prev === p.id ? null : p.id)); }}>VC</button>
+                  </span>
                 </div>
-                <div className="flex items-center space-x-3">
-                  <span className="w-6 h-6 bg-white text-black rounded-sm flex items-center justify-center font-bold text-[10px]">VC</span>
-                  <span>Vice-Captain = <strong className="text-white">1.5× Points</strong></span>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2 max-h-[550px] overflow-y-auto pr-1" tabIndex={0} role="region" aria-label="Player list">
-              {selectedPlayers.map(p => {
-                const isCaptain = captainId === p.id;
-                const isVC = viceCaptainId === p.id;
-                const subRole = getSubRole(p);
-
-                return (
-                  <div key={p.id} className={`flex items-center justify-between p-3 rounded-sm border transition ${
-                    isCaptain ? "border-red-500 bg-red-500/10" :
-                    isVC ? "border-white/40 bg-white/5" :
-                    "border-white/10 bg-black/50"
-                  }`}>
-                    <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 rounded-full bg-gray-800 border border-white/10 flex items-center justify-center text-sm">
-                        {roleEmoji(p.role)}
-                      </div>
-                      <div>
-                        <div className="font-bold text-white font-mono text-sm">{p.name.toUpperCase()}</div>
-                        <div className="text-[10px] text-gray-500 font-mono flex items-center space-x-2">
-                          <span>{p.team}</span>
-                          <span className="text-gray-700">·</span>
-                          <span>{subRole}</span>
-                          <span className="text-gray-700">·</span>
-                          <span>{p.credits} CR</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex space-x-2">
-                      <button
-                        onClick={() => {
-                          if (viceCaptainId === p.id) setViceCaptainId(null);
-                          setCaptainId(prev => prev === p.id ? null : p.id);
-                        }}
-                        className={`w-10 h-10 rounded-sm font-bold font-mono text-xs flex items-center justify-center border transition ${
-                          isCaptain
-                            ? "bg-red-600 border-red-400 text-white shadow-[0_0_12px_rgba(220,38,38,0.6)]"
-                            : "bg-white/5 border-white/20 text-gray-500 hover:border-red-500/50 hover:text-white"
-                        }`}
-                      >
-                        C
-                      </button>
-                      <button
-                        onClick={() => {
-                          if (captainId === p.id) setCaptainId(null);
-                          setViceCaptainId(prev => prev === p.id ? null : p.id);
-                        }}
-                        className={`w-10 h-10 rounded-sm font-bold font-mono text-xs flex items-center justify-center border transition ${
-                          isVC
-                            ? "bg-white border-gray-300 text-black shadow-[0_0_12px_rgba(255,255,255,0.4)]"
-                            : "bg-white/5 border-white/20 text-gray-500 hover:border-white/50 hover:text-white"
-                        }`}
-                      >
-                        VC
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
+              ))}
             </div>
           </>
         )}

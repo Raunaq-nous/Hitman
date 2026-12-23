@@ -7,7 +7,7 @@ import { track } from "@/domain/analytics/service";
 import { NextReadLink } from "../../_components/LabEvents";
 import type { CallReview } from "@/domain/lab/types";
 import { COIN_FLIP_BAND_PTS } from "@/engine/grader";
-import { ProvisionalBadge, Receipt, SwingSeismograph } from "@/ui";
+import { LaneResults, PageHead, ProvisionalBadge, Receipt, SwingSeismograph } from "@/ui";
 import "../../lab.css";
 
 export const dynamic = "force-dynamic";
@@ -39,9 +39,9 @@ export default async function ReviewPage({ params }: { params: Promise<{ momentI
     if (isDomainError(e) && e.code === "NOT_FOUND") {
       return (
         <main className="crew-page">
-          <h1>No call yet</h1>
-          <p className="crew-lead">Lock a call on this moment to see your review.</p>
-          <p><Link className="lab-btn" href={`/lab/${momentId}`}>Make the call</Link></p>
+          <PageHead picture="frozen" title="No call yet" lead="Lock a call on this moment to see your review.">
+            <Link className="btn btn-call" href={`/lab/${momentId}`}>Make the call</Link>
+          </PageHead>
         </main>
       );
     }
@@ -57,18 +57,22 @@ export default async function ReviewPage({ params }: { params: Promise<{ momentI
   const w = r.after.window;
   return (
     <main className="crew-page lab-review">
-      <header>
-        <p className="crew-kicker"><Link href="/lab">Decision Lab</Link> · Review</p>
-        <h1>{m.battingTeam} v {m.bowlingTeam}</h1>
-        <p className="crew-lead">IPL {m.season} · needing {m.runsRequired} off {m.ballsLeft} · {m.question}</p>
-      </header>
+      <PageHead size="slim" picture="frozen" kicker={<><Link href="/lab">Decision Lab</Link> · Review</>} title={`${m.battingTeam} v ${m.bowlingTeam}`}
+        lead={`IPL ${m.season} · needing ${m.runsRequired} off ${m.ballsLeft} · ${m.question}`} />
 
-      <section className="lab-verdict" aria-label="Your grade" data-testid="grade">
+      <section className="bleed verdict on-field" aria-label="Your grade" data-testid="grade">
+        <div className="verdict-in">
+        <p className="verdict-word" data-hit={r.grade.graded && r.grade.hit ? "" : undefined}>{!r.grade.graded ? "Too close to call." : r.grade.hit ? "Good call." : "Not the best call."}<span>{r.reveal.chaseWon ? "The chase came off." : "The chase fell short."}</span></p>
+        <div className="verdict-facts">
         <p className="lab-verdict-pick">You called <strong>{cap(pick?.label ?? r.call.option)}</strong> at {Math.round(r.call.confidence * 100)}% sure.</p>
         {r.grade.graded
           ? <p className="lab-verdict-points">Read: <strong>{pts(r.grade.readPoints ?? 0)}</strong> · Read Rating {Math.round(r.rating.before)} → <strong>{Math.round(r.rating.after)}</strong> · Calibration (Brier) {r.grade.brier?.toFixed(3)}</p>
           : <p className="lab-verdict-points"><strong>Coin flip — no grade</strong></p>}
         <ProvisionalBadge />
+        </div>
+        </div>
+        <LaneResults label="How often each choice wins from here, model estimate" lanes={[...r.options].sort((a, b) => b.wp - a.wp).map((o) => ({ id: o.option, label: cap(o.label), value: o.wp, yours: o.option === r.call.option, best: r.grade.graded && o.option === r.grade.best }))} />
+        <p className="verdict-key"><span>How often each choice wins from here, by our model.</span> <span><i className="ball" /> Your call</span>{r.grade.graded && <span><i className="key-best" /> The better read</span>}</p>
       </section>
 
       <div className="lab-columns" data-testid="review-columns">
@@ -102,10 +106,11 @@ export default async function ReviewPage({ params }: { params: Promise<{ momentI
         points={r.after.wpPath}
         ghost={[{ t: t0, wp: r.after.wpAtMoment }, { t: t0 + w.plannedBalls, wp: r.scenario.wp }]}
         formatT={oversOf}
+        you
       />
 
       <p className="lab-lesson" data-testid="lesson">{lesson(r)}</p>
-      <p className="nb-filters"><NextReadLink fromCallId={r.callId} momentId={next} /> {r.grade.graded && <a href={`/api/og/call/${r.callId}`} target="_blank" rel="noopener" data-testid="share-card">Share card (image)</a>}</p>
+      <p className="btns"><NextReadLink fromCallId={r.callId} momentId={next} /> {r.grade.graded && <a className="btn btn-ghost" href={`/api/og/call/${r.callId}`} target="_blank" rel="noopener" data-testid="share-card">Share card (image)</a>}</p>
     </main>
   );
 }

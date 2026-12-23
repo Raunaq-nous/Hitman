@@ -7,6 +7,7 @@ NEXT PROMPT: v0.1.0-beta released (85/85; plan in docs/exec-plans/completed/). N
 
 ## Session log
 <!-- Append newest first: date (UTC), features touched, commits, verification results, blockers, NEXT PROMPT -->
+- 2026-12-23 (UTC) | front end redesigned as "The field at night" on every screen (docs/DESIGN.md): new tokens, 18 pictures in public/field, lanes and ball components, team builder on a field, scores, share images, icons, 404 | verified: lint, typecheck, 330 unit tests, build, 67 e2e | NEXT: owner review, then publish; Next.js security upgrade
 - 2026-10-23 (UTC) | F-Z-02, F-Z-03: docs gardened, plan completed, release v0.1.0-beta via PR #1 merge commit and tagger | verify --ci PASS | NEXT: post-beta work from HUMAN_TODO
 - 2026-10-23 (UTC) | F-L-02..07, F-C-02/03, F-U-07, F-R-02..05, F-T-05, F-Z-01, F-Z-02; Gate 2/3/5/6 reviews and fixes (D-038..D-045); tags gate-2, gate-3, gate-5, gate-6 | verify --ci and verify --clean PASS; CI green | NEXT: F-Z-03 release
 - 2026-10-23 (UTC) | Gate 2 review fixes: F-E-04 passes (out-of-sample map window, clamp; D-038), Wikidata rights policy, style-name dedupe, DR exploratory, courier + tagger hardening, golden moments leak-free and balanced (D-039) | commits e0a55d5, 116e1e8, eaa6223; verify --ci PASS | NEXT: tag gate-2, F-L-02

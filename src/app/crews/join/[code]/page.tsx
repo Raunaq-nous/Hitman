@@ -5,6 +5,8 @@ import { isDomainError } from "@/domain/shared/types";
 import { joinOrOpen } from "@/domain/crews/service";
 import { joinCrewInput } from "@/domain/crews/types";
 
+import { PageHead } from "@/ui";
+
 export const metadata = { title: "Join a crew" };
 
 /** Invite link: /crews/join/CODE. Signs you in first if needed, then joins and opens the crew. */
@@ -25,9 +27,9 @@ export default async function JoinCrewPage({ params }: { params: Promise<{ code:
   if (crewId) redirect(`/crews/${crewId}`);
   return (
     <main className="crew-page">
-      <h1>Join a crew</h1>
-      <p role="alert">{message}</p>
-      <Link href="/crews">Back to your crews</Link>
+      <PageHead picture="lost" title="Join a crew" lead={<span role="alert">{message}</span>}>
+        <Link className="btn" href="/crews">Back to your crews</Link>
+      </PageHead>
     </main>
   );
 }

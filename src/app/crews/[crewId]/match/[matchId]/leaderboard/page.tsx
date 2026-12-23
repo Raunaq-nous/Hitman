@@ -1,6 +1,7 @@
 import { pageUserId, orNotFound } from "@/providers/page";
 import { contestEntries } from "@/domain/contests/service";
-import { Trophy, ArrowLeft } from "lucide-react";
+import { PageHead } from "@/ui";
+import "@/components/match.css";
 import Link from "next/link";
 
 export default async function MatchLeaderboardPage({ params }: { params: Promise<{ crewId: string; matchId: string }> }) {
@@ -9,78 +10,33 @@ export default async function MatchLeaderboardPage({ params }: { params: Promise
   const { match, entries } = await orNotFound(contestEntries(userId, crewId, matchId));
   const teams = entries.map((e) => ({ ...e.team, user: e.user }));
 
+  const lead = (t: (typeof teams)[number], id: string | null): string | undefined => t.players.find((p) => p.playerId === id)?.player.name;
+  const STATUS: Record<string, string> = { UPCOMING: "Not started", IN_PROGRESS: "In play", COMPLETED: "Finished" };
+
   return (
-    <div className="py-8">
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <div className="flex items-center space-x-2 mb-2">
-            <Link href={`/crews/${crewId}`} className="text-gray-400 hover:text-indigo-600">
-              <ArrowLeft size={20} />
-            </Link>
-            <span className="text-sm font-semibold uppercase tracking-widest text-indigo-600">
-              Match Center
-            </span>
-          </div>
-          <h1 className="text-3xl font-black text-gray-900">{match.team1} vs {match.team2}</h1>
-        </div>
-        <div>
-          {match.status === "UPCOMING" && (
-            <span className="text-sm text-gray-500">Points post once the real scorecard is in.</span>
-          )}
-        </div>
-      </div>
-
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="bg-gradient-to-r from-gray-900 to-indigo-900 px-6 py-4 text-white flex items-center justify-between font-bold">
-          <div className="flex items-center"><Trophy className="mr-2 text-yellow-400" /> Match Leaderboard Mode</div>
-          <div className="text-sm bg-white/20 px-3 py-1 rounded-full">{match.status}</div>
-        </div>
-        
-        {teams.length === 0 ? (
-          <div className="p-8 text-center text-gray-500">
-            No teams submitted for this match yet.
-          </div>
-        ) : (
-          <div className="divide-y divide-gray-100">
-            {teams.map((team, idx) => (
-              <div key={team.id} className="p-6 hover:bg-gray-50 transition">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center space-x-4">
-                    <div className="text-2xl font-black text-gray-300 w-8 text-center">{idx + 1}</div>
-                    <div>
-                      <div className="font-bold text-gray-900 text-lg">{team.user.name}&apos;s Team</div>
-                      <div className="text-xs text-gray-500">
-                        {team.players.length} Players Picked
-                      </div>
-                    </div>
-                  </div>
-                  <div className="text-2xl font-black text-indigo-600">
-                    {team.totalPoints.toFixed(1)} <span className="text-sm font-medium text-gray-400">pts</span>
-                  </div>
-                </div>
-
-                {/* Show some detail if completed */}
-                {match.status === "COMPLETED" && (
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4 bg-gray-50 p-4 rounded-xl text-sm border border-gray-100">
-                    {team.players.filter(p => p.playerId === team.captainId).map(p => (
-                      <div key={p.playerId} className="col-span-1">
-                        <span className="text-xs text-gray-400 uppercase font-bold block">Captain (2x)</span>
-                        <span className="font-semibold">{p.player.name}</span>
-                      </div>
-                    ))}
-                    {team.players.filter(p => p.playerId === team.viceCaptainId).map(p => (
-                      <div key={p.playerId} className="col-span-1">
-                        <span className="text-xs text-gray-400 uppercase font-bold block">Vice Captain (1.5x)</span>
-                        <span className="font-semibold">{p.player.name}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+    <main className="crew-page">
+      <PageHead picture="board" kicker={<Link href={`/crews/${crewId}`}>Back to your crew</Link>} title={`${match.team1} v ${match.team2}`}
+        lead={match.status === "UPCOMING" ? "Points post once the real scorecard is in." : "Match leaderboard"}>
+        <span className="ui-badge">{STATUS[match.status] ?? match.status}</span>
+      </PageHead>
+      <section aria-labelledby="lb-h">
+        <h2 id="lb-h">Match leaderboard</h2>
+        {teams.length === 0 ? <p className="crew-empty ui-card">No teams submitted for this match yet.</p> : (
+          <ol className="ui-tower">
+            {teams.map((team, i) => (
+              <li key={team.id} className="ui-tower-row" data-you={team.user.id === userId ? "" : undefined}>
+                <span className="ui-tower-rank tabular">{i + 1}</span>
+                <span className="ui-tower-who">
+                  <span className="ui-tower-name">{team.user.name}’s team</span>
+                  <span className="ui-tower-meta">{team.players.length} players picked</span>
+                  {match.status === "COMPLETED" && <span className="lb-cap">Captain (2×): {lead(team, team.captainId)} · Vice-captain (1.5×): {lead(team, team.viceCaptainId)}</span>}
+                </span>
+                <span className="ui-tower-score"><span className="ui-tower-rating tabular">{team.totalPoints.toFixed(1)}</span> pts</span>
+              </li>
             ))}
-          </div>
+          </ol>
         )}
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

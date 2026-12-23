@@ -41,13 +41,15 @@ export function Ticket({ question, context, options, locked = null, onLock, mete
   }
 
   return (
-    <section className="ui-card ui-ticket" aria-labelledby={`${id}-q`} data-testid="ticket">
+    <section className="ui-ticket on-field" data-locked={isLocked ? "" : undefined} aria-labelledby={`${id}-q`} data-testid="ticket">
       {isLocked && <span className="ui-ticket-stamp"><Stamp kind="locked" animate /></span>}
       <div className="ui-ticket-context tabular">
         {context.map((c) => <span key={c.label}>{c.label} <b>{c.value}</b></span>)}
       </div>
-      {meter}
-      <h3 id={`${id}-q`}>{question}</h3>
+      <div className="ui-ticket-ask">
+        <h3 id={`${id}-q`}>{question}</h3>
+        {meter}
+      </div>
       <fieldset disabled={isLocked || state === "locking"}>
         <legend className="sr-only">Your call</legend>
         {options.map((o) => (
@@ -66,7 +68,7 @@ export function Ticket({ question, context, options, locked = null, onLock, mete
           {state === "locking" ? "Locking…" : "Lock my call"}
         </button>
       )}
-      {error && <p role="alert" style={{ color: "var(--brick)", margin: 0 }}>{error}</p>}
+      {error && <p role="alert" className="ui-ticket-error">{error}</p>}
       <p className="sr-only" aria-live="polite">{isLocked ? "Your call is locked." : ""}</p>
     </section>
   );

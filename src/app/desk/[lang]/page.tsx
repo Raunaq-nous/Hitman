@@ -1,4 +1,4 @@
-import { DataStateBadge, ProvisionalBadge, Receipt } from "@/ui";
+import { DataStateBadge, PageHead, ProvisionalBadge, Receipt } from "@/ui";
 import { DEPTHS, deskBrief, phraseItem } from "@/domain/desk/service";
 import { storyTitle } from "@/domain/stories/service";
 import { notFound } from "next/navigation";
@@ -27,22 +27,22 @@ export default async function DeskPage({ params }: { params: Promise<{ lang: str
   const texts = await Promise.all(items.map(async (it) => Object.fromEntries(await Promise.all(DEPTHS.map(async (d) => [d, (await phraseItem(it, d, lang)).claims.claims.map((c) => c.text)] as const)))));
   return (
     <main className="crew-page" lang={lang}>
-      <header>
-        <h1>{m("desk.title")}</h1>
-        <p className="crew-lead">{m("desk.lead")}</p>
-      </header>
+      <PageHead picture="five" title={m("desk.title")} lead={m("desk.lead")} />
       <DepthProvider labels={{ legend: m("desk.depth"), quick: m("depth.quick"), tactical: m("depth.tactical"), analyst: m("depth.analyst") }}>
         <ol className="desk-items" data-testid="desk-items">
           {items.map((it, n) => (
-            <li key={it.id} className="ui-card desk-item" data-testid="desk-item" data-sport={it.sport} data-swing={it.swing?.value ?? ""}>
+            <li key={it.id} className="desk-item" data-testid="desk-item" data-sport={it.sport} data-swing={it.swing?.value ?? ""}>
+              <div className="desk-main">
               <div className="desk-head">
                 <span className="desk-sport">{sport(it.sport)} · <span lang="en">{it.competition} {it.season}</span></span>
                 <DataStateBadge state="historical-replay" label={m("desk.replay")} />
               </div>
               <h2 className="desk-name" lang="en">{it.name}</h2>
               <DepthText texts={texts[n] as Parameters<typeof DepthText>[0]["texts"]} />
+              </div>
               {it.swing ? (
                 <div className="desk-swing">
+                  <span className="swingbar" aria-hidden="true" style={{ ["--a" as string]: `${Math.min(pts(it.swing.from), pts(it.swing.to))}%`, ["--b" as string]: `${Math.max(pts(it.swing.from), pts(it.swing.to))}%` }} data-up={it.swing.to >= it.swing.from ? "" : undefined}><i /></span>
                   <span className="desk-swing-value" data-testid="swing">{m("desk.swing", { pts: pts(it.swing.value) })}</span>
                   <span className="desk-swing-note tabular">{m("desk.swingNote", { team: it.swing.team, from: pts(it.swing.from), to: pts(it.swing.to) })}</span>
                   <Receipt receipt={it.swing.receipt} attribution={it.attribution} details={[it.swing.model]} labels={labels}>{m("receipt")}</Receipt>
@@ -66,7 +66,7 @@ export default async function DeskPage({ params }: { params: Promise<{ lang: str
         </ol>
       </DepthProvider>
       {pending.length > 0 && (
-        <section className="ui-card desk-pending" aria-labelledby="pending-h" data-testid="desk-pending">
+        <section className="desk-pending" aria-labelledby="pending-h" data-testid="desk-pending">
           <h2 id="pending-h">{m("desk.pendingTitle")}</h2>
           <ul>
             {pending.map((p) => (

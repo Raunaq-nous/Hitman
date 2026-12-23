@@ -42,10 +42,10 @@ export function ShareAlterEgo({ initialUrl }: { initialUrl: string | null }): Re
     if ((await fetch("/api/alter-ego/share", { method: "DELETE" })).ok) setUrl(null);
   }
   return (
-    <div className="nb-filters" data-testid="share-alter-ego">
+    <div className="btns" data-testid="share-alter-ego">
       {url
-        ? <><a className="lab-btn" href={url} target="_blank" rel="noopener" data-testid="share-link">Open your share card</a><button type="button" onClick={() => void stop()} data-testid="stop-sharing">Stop sharing</button></>
-        : <button type="button" className="lab-btn" onClick={() => void share()} data-testid="share-button">Share my Alter Ego</button>}
+        ? <><a className="btn" href={url} target="_blank" rel="noopener" data-testid="share-link">Open your share card</a><button type="button" className="crew-leave" onClick={() => void stop()} data-testid="stop-sharing">Stop sharing</button></>
+        : <button type="button" onClick={() => void share()} data-testid="share-button">Share my Alter Ego</button>}
       {error && <span role="alert" className="lab-error">{error}</span>}
     </div>
   );

@@ -17,7 +17,7 @@ export function MomentViewed({ momentId }: { momentId: string }): null {
 /** The Review's Next read button: records next_read_started, then navigates. */
 export function NextReadLink({ fromCallId, momentId }: { fromCallId: string; momentId: string | null }): React.JSX.Element {
   return (
-    <Link className="lab-btn" href={momentId ? `/lab/${momentId}` : "/lab"} data-testid="next-read" onClick={() => { if (momentId) send("next_read_started", { fromCallId, momentId }); }}>
+    <Link className="btn btn-call" href={momentId ? `/lab/${momentId}` : "/lab"} data-testid="next-read" onClick={() => { if (momentId) send("next_read_started", { fromCallId, momentId }); }}>
       Next read
     </Link>
   );

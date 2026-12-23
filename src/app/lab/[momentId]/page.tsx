@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHead } from "@/ui";
 import { getMoment, listMoments } from "@/domain/lab/service";
 import { CallTicket } from "./CallTicket";
 import { MomentViewed } from "../_components/LabEvents";
@@ -20,12 +21,9 @@ export default async function MomentPage({ params }: { params: Promise<{ momentI
   if (!m) notFound();
   return (
     <main className="crew-page">
-      <header>
-        <p className="crew-kicker"><Link href="/lab">Decision Lab</Link></p>
-        <h1>{m.battingTeam} v {m.bowlingTeam}</h1>
-        <p className="crew-lead">IPL {m.season} · {m.venue} · chasing {m.target}</p>
+      <PageHead size="slim" picture="frozen" kicker={<Link href="/lab">Decision Lab</Link>} title={`${m.battingTeam} v ${m.bowlingTeam}`} lead={`IPL ${m.season} · ${m.venue} · chasing ${m.target}`}>
         {m.decisionType === "next-over-intent" && <p className="lab-note" data-testid="over-call"><Link href="/roster/opener">Over Call</Link> · The Opener’s signature tool</p>}
-      </header>
+      </PageHead>
       <CallTicket moment={m} />
       <MomentViewed momentId={m.id} />
     </main>

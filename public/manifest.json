@@ -4,8 +4,8 @@
   "description": "Practise sporting judgement: make the call at moments from real matches, get graded on the decision, not the luck. Free, no money, ever.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F7FA",
-  "theme_color": "#13233A",
+  "background_color": "#07140D",
+  "theme_color": "#07140D",
   "orientation": "portrait-primary",
   "icons": [
     {
